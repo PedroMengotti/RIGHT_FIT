@@ -172,7 +172,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         /// </summary>
         /// <param name="sender">object sending the event</param>
         /// <param name="e">event arguments</param>
-        private void WindowLoaded(object sender, RoutedEventArgs e)
+        private async void WindowLoaded(object sender, RoutedEventArgs e)
         {
             Peso_actual = 0;
             // Look through all sensors and start the first connected one.
@@ -207,6 +207,10 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                 this.statusBarText.Text = Properties.Resources.NoKinectReady;
                 return;
             }
+            GridPrincipalApp.Visibility = Visibility.Collapsed;
+            await Task.Delay(3500);
+            GridInicioSplash.Visibility = Visibility.Collapsed;
+            GridSeleccion_Usuario.Visibility = Visibility.Visible;
 
             RecognizerInfo ri = GetKinectRecognizer();
 
@@ -309,21 +313,20 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
             if (e.Result.Confidence >= ConfidenceThreshold)
             {
-                // Usamos Dispatcher para interactuar con la interfaz de forma segura
-                Dispatcher.Invoke(() =>
-                {
-                    // Debería mostrar "BICEPS DIEZ"
-                    txtMensaje.Text = e.Result.Text.ToUpper();
-                    txtMensaje.Visibility = Visibility.Visible;
-                });
+                string palabraDetectada = e.Result.Text.ToLower();      //Conversion a minusculas para Estado
 
-                // Esperar 2 segundos
-                await Task.Delay(2000);
-
-                Dispatcher.Invoke(() =>
+                //MAQUINA ESTADOS PRINCIPAL:
+                switch(estado) //Seleccion_Usuario
                 {
-                    txtMensaje.Visibility = Visibility.Collapsed;
-                });
+                    case Estado.Inicio:
+
+                        if (palabraDetectada.Equals("biceps"))
+                        {
+                            estado = Estado.Inicio_Biceps;
+                            statusBarText.Text = "¿Cuántas repeticiones quieres hacer?";
+                        }
+                        break;
+                }
             }
         
         }
