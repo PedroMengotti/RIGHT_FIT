@@ -33,6 +33,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         private const string MediumGreyBrushKey = "MediumGreyBrush";
 
         private int Peso_actual;
+        private Ejercicio ejercicio_actual; 
 
         /// <summary>
         /// Active Kinect sensor.
@@ -58,13 +59,20 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             InitializeComponent();
         }
 
+        private enum Ejercicio {             
+            biceps,
+            sentadilla,
+            none
+        }
         private enum Estado
         {
             Inicio,
             Seleccion_Usuario,
             Confirm_Usuario,
             Menu,
-            Sellect_Ej,
+            Select_Ej,
+            Select_Peso,
+            Ver_Progress,
             Inicio_Biceps,
             Biceps_Pose_1,
             Biceps_Pose_2,
@@ -76,12 +84,9 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         /// <summary>
         /// Enumeration of directions in which turtle may be facing.
         /// </summary>
-        private enum Ejercicio
-        {
-            biceps
-        };
 
-        private Estado estado = Estado.Inicio;
+
+        private Estado estado = Estado.Seleccion_Usuario;
 
 
 
@@ -109,7 +114,28 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             return null;
         }
 
+        private int ConvertirPalabraAPeso(string palabra)
+        {
+            var mapaNumeros = new Dictionary<string, int>()
+    {
+        {"uno", 1}, {"dos", 2}, {"tres", 3}, {"cuatro", 4}, {"cinco", 5},
+        {"seis", 6}, {"siete", 7}, {"ocho", 8}, {"nueve", 9}, {"diez", 10},
+        {"once", 11}, {"doce", 12}, {"trece", 13}, {"catorce", 14}, {"quince", 15},
+        {"dieciseis", 16}, {"diecisiete", 17}, {"dieciocho", 18}, {"diecinueve", 19}, {"veinte", 20},
+        {"veintiuno", 21}, {"veintidos", 22}, {"veintitres", 23}, {"veinticuatro", 24}, {"veinticinco", 25},
+        {"veintiseis", 26}, {"veintisiete", 27}, {"veintiocho", 28}, {"veintinueve", 29}, {"treinta", 30},
+        {"treinta y uno", 31}, {"treinta y dos", 32}, {"treinta y tres", 33}, {"treinta y cuatro", 34}, {"treinta y cinco", 35},
+        {"treinta y seis", 36}, {"treinta y siete", 37}, {"treinta y ocho", 38}, {"treinta y nueve", 39}, {"cuarenta", 40},
+        {"cuarenta y uno", 41}, {"cuarenta y dos", 42}, {"cuarenta y tres", 43}, {"cuarenta y cuatro", 44}, {"cuarenta y cinco", 45},
+        {"cuarenta y seis", 46}, {"cuarenta y siete", 47}, {"cuarenta y ocho", 48}, {"cuarenta y nueve", 49}, {"cincuenta", 50}
+    };
+            if (mapaNumeros.ContainsKey(palabra))
+            {
+                return mapaNumeros[palabra]; // Devuelve el número (ej: 10)
+            }
 
+            return -1; // Devuelve -1 si dijo algo raro que no está en la lista (control de errores)
+    }
         private Choices direccionNumeros()
         {
             var numeros = new Choices();
@@ -175,6 +201,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         private async void WindowLoaded(object sender, RoutedEventArgs e)
         {
             Peso_actual = 0;
+            ejercicio_actual = Ejercicio.none;
             // Look through all sensors and start the first connected one.
             // This requires that a Kinect is connected at the time of app startup.
             // To make your app robust against plug/unplug, 
@@ -225,6 +252,17 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                 * Use this code to create grammar programmatically rather than from
                 * a grammar file.
                 */
+                var flujo = new Choices();
+                flujo.Add("Si");
+                flujo.Add("No");
+                flujo.Add("Entrenar");
+                flujo.Add("Ver Progreso");
+                flujo.Add("Listo");
+                flujo.Add("Fin");
+                flujo.Add("Ejercicio");
+                flujo.Add("Preparado");
+                flujo.Add("Peso");
+
                 var ejercicios = new Choices();
                 ejercicios.Add("biceps");
                 ejercicios.Add("sentadilla");
@@ -316,19 +354,125 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                 string palabraDetectada = e.Result.Text.ToLower();      //Conversion a minusculas para Estado
 
                 //MAQUINA ESTADOS PRINCIPAL:
-                switch(estado) //Seleccion_Usuario
+                switch (estado) //Seleccion_Usuario
                 {
-                    case Estado.Inicio:
-
-                        if (palabraDetectada.Equals("biceps"))
+                    case Estado.Seleccion_Usuario:      //Seleccion de Usuario (falta files)
+                        switch (palabraDetectada)
                         {
-                            estado = Estado.Inicio_Biceps;
-                            statusBarText.Text = "¿Cuántas repeticiones quieres hacer?";
+                            case "uno":
+                                estado = Estado.Confirm_Usuario;
+                                break;
+                            case "dos":
+                                estado = Estado.Confirm_Usuario;
+                                break;
+                            case "tres":
+                                estado = Estado.Confirm_Usuario;
+                                break;
+                            default:
+                                break;
                         }
                         break;
+
+                    case Estado.Confirm_Usuario:        //Confirmacion de Usuario
+                        switch (palabraDetectada)
+                        {
+                            // falta control Grid
+                            case "Si":
+                                estado = Estado.Menu;
+                                break;
+                            case "No":
+                                estado = Estado.Seleccion_Usuario;
+                                break;
+
+                            default:
+                                break;
+                        }
+                        break;
+                    case Estado.Menu:                   //Menu
+                        switch (palabraDetectada)
+                        {
+                            // falta control Grid
+                            case "Entrenar":
+                                estado = Estado.Select_Ej;
+                                break;
+                            case "Ver Progreso":
+                                estado = Estado.Ver_Progress;
+                                break;
+                            default:
+                                break;
+                        }
+                        break;
+
+                    case Estado.Select_Ej:              //Seleccion de Ejercicio
+                        switch (palabraDetectada)
+                        {
+                            // falta control Grid
+                            case "biceps":
+                                ejercicio_actual = Ejercicio.biceps;
+                                estado = Estado.Select_Peso;
+                                break;
+                            case "sentadilla":
+                                ejercicio_actual = Ejercicio.sentadilla;
+                                estado = Estado.Select_Peso;
+                                break;
+                            default:
+                                break;
+                        }
+                        break;
+
+                    case Estado.Select_Peso:            //Seleccion de Peso
+                        Peso_actual = ConvertirPalabraAPeso(palabraDetectada);
+
+
+                    break;
+
+                    case Estado.Inicio_Biceps:          //inicio biceps
+
+                    break;
+
+                    case Estado.Biceps_Pose_1:          //pose 1 biceps
+                        if(palabraDetectada == "Listo")
+                        {
+                            estado = Estado.Biceps_Fin;
+                        }
+                        break;
+
+                    case Estado.Biceps_Pose_2:          //pose 2 biceps
+                        if (palabraDetectada == "Listo")
+                        {
+                            estado = Estado.Biceps_Fin;
+                        }
+                        break;
+
+                    case Estado.Biceps_Fin:             //fin biceps
+                        if (palabraDetectada == "Fin")
+                        {
+                            estado = Estado.Fin_Entreno;
+                        }
+                        if (palabraDetectada == "Ejercicio")
+                        {
+                            estado = Estado.Select_Ej;
+                        }
+                        if (palabraDetectada == "Preparado")
+                        {
+                            estado = Estado.Inicio_Biceps;
+                        }
+                        if (palabraDetectada == "Peso")
+                        {
+                            estado = Estado.Select_Peso;
+                        }
+                        break;
+
+                    case Estado.Fin_Entreno:
+                        //secuencia final
+                        break;
+
                 }
+
+
+
+
             }
-        
         }
 
         /// <summary>
