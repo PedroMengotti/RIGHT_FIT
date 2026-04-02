@@ -1,0 +1,38 @@
+﻿<grammar version="1.0" xml:lang="es-ES" root="rootRule" tag-format="semantics/1.0-literals" xmlns="http://www.w3.org/2001/06/grammar">
+  <rule id="rootRule">
+    <one-of>
+      <item>
+        <tag>ADELANTE</tag>
+        <one-of>
+          <item> delante </item>
+          <item> alante </item>
+          <item> recto </item>
+		  <item> uno </item>
+        </one-of>
+      </item>
+      <item>
+        <tag>ATRÁS</tag>
+        <one-of>
+          <item> detrás </item>
+          <item> atrás </item>
+          <item> atrás </item>
+		  <item> dos </item>
+        </one-of>
+      </item>
+      <item>
+        <tag>IZQUIERDA</tag>
+        <one-of>
+          <item> izquierda </item>
+		  <item> tres </item>
+        </one-of>
+      </item>
+      <item>
+        <tag>DERECHA</tag>
+        <one-of>
+          <item> derecha </item>
+		  <item> cuatro </item>
+        </one-of>
+      </item>
+    </one-of>
+  </rule>
+</grammar>
