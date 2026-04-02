@@ -71,7 +71,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             Confirm_Usuario,
             Menu,
             Select_Ej,
-            Select_Peso,
+            Select_Peso_biceps,
             Ver_Progress,
             Inicio_Biceps,
             Biceps_Pose_1,
@@ -270,11 +270,13 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
                 var numeros = direccionNumeros();
 
-                
+                var agroupPalabras = new Choices();
+                agroupPalabras.Add(flujo);
+                agroupPalabras.Add(ejercicios);
+                agroupPalabras.Add(numeros);
 
                 var gb = new GrammarBuilder { Culture = ri.Culture };
-                gb.Append(ejercicios);
-                gb.Append(numeros);
+                gb.Append(agroupPalabras);
 
                 var g = new Grammar(gb);
 
@@ -377,10 +379,10 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                         switch (palabraDetectada)
                         {
                             // falta control Grid
-                            case "Si":
+                            case "si":
                                 estado = Estado.Menu;
                                 break;
-                            case "No":
+                            case "no":
                                 estado = Estado.Seleccion_Usuario;
                                 break;
 
@@ -392,10 +394,10 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                         switch (palabraDetectada)
                         {
                             // falta control Grid
-                            case "Entrenar":
+                            case "entrenar":
                                 estado = Estado.Select_Ej;
                                 break;
-                            case "Ver Progreso":
+                            case "ver progreso":
                                 estado = Estado.Ver_Progress;
                                 break;
                             default:
@@ -409,57 +411,58 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                             // falta control Grid
                             case "biceps":
                                 ejercicio_actual = Ejercicio.biceps;
-                                estado = Estado.Select_Peso;
+                                estado = Estado.Select_Peso_biceps;
                                 break;
-                            case "sentadilla":
-                                ejercicio_actual = Ejercicio.sentadilla;
-                                estado = Estado.Select_Peso;
-                                break;
+                            //case "sentadilla":
+                            //    ejercicio_actual = Ejercicio.sentadilla;
+                            //    estado = Estado.Select_Peso;
+                            //    break;
                             default:
                                 break;
                         }
                         break;
 
-                    case Estado.Select_Peso:            //Seleccion de Peso
+                    case Estado.Select_Peso_biceps:            //Seleccion de Peso
                         Peso_actual = ConvertirPalabraAPeso(palabraDetectada);
+                        estado= Estado.Inicio_Biceps;
 
 
-                    break;
+                        break;
 
                     case Estado.Inicio_Biceps:          //inicio biceps
 
                     break;
 
                     case Estado.Biceps_Pose_1:          //pose 1 biceps
-                        if(palabraDetectada == "Listo")
+                        if(palabraDetectada == "listo")
                         {
                             estado = Estado.Biceps_Fin;
                         }
                         break;
 
                     case Estado.Biceps_Pose_2:          //pose 2 biceps
-                        if (palabraDetectada == "Listo")
+                        if (palabraDetectada == "listo")
                         {
                             estado = Estado.Biceps_Fin;
                         }
                         break;
 
                     case Estado.Biceps_Fin:             //fin biceps
-                        if (palabraDetectada == "Fin")
+                        if (palabraDetectada == "fin")
                         {
                             estado = Estado.Fin_Entreno;
                         }
-                        if (palabraDetectada == "Ejercicio")
+                        if (palabraDetectada == "ejercicio")
                         {
                             estado = Estado.Select_Ej;
                         }
-                        if (palabraDetectada == "Preparado")
+                        if (palabraDetectada == "preparado")
                         {
                             estado = Estado.Inicio_Biceps;
                         }
-                        if (palabraDetectada == "Peso")
+                        if (palabraDetectada == "peso")
                         {
-                            estado = Estado.Select_Peso;
+                            estado = Estado.Select_Peso_biceps;
                         }
                         break;
 
