@@ -4,69 +4,51 @@
         Title="Kinect Biceps Tracker" Height="600" Width="800"
         Loaded="WindowLoaded" Closing="WindowClosing"
         Background="White">
-
+    <Window.Resources>
+        <SolidColorBrush x:Key="MediumGreyBrush" Color="#ff6e6e6e"/>
+        <SolidColorBrush x:Key="KinectPurpleBrush" Color="#ff52318f"/>
+        <SolidColorBrush x:Key="KinectBlueBrush" Color="#ff00BCF2"/>
+        <Style TargetType="{x:Type Image}">
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+        </Style>
+        <Style TargetType="{x:Type CheckBox}" x:Key="SquareCheckBox" >
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type CheckBox}">
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" Background="Transparent">
+                                <Grid x:Name="SquareCheckBoxChecked">
+                                    <Image x:Name="CheckedNormal" Source="Images\CheckedNormal.png" Stretch="None" HorizontalAlignment="Center"/>
+                                    <Image x:Name="CheckedHover" Source="Images\CheckedHover.png" Stretch="None" HorizontalAlignment="Center" Visibility="Collapsed"/>
+                                </Grid>
+                                <Grid x:Name="SquareCheckBoxUnchecked" Visibility="Collapsed">
+                                    <Image x:Name="UncheckedNormal" Source="Images\UncheckedNormal.png" Stretch="None" HorizontalAlignment="Center"/>
+                                    <Image x:Name="UncheckedHover" Source="Images\UncheckedHover.png" Stretch="None" HorizontalAlignment="Center" Visibility="Collapsed"/>
+                                </Grid>
+                                <TextBlock x:Name="SquareCheckBoxText" Text="{TemplateBinding Content}" TextAlignment="Left"  VerticalAlignment="Center" Foreground="{StaticResource KinectPurpleBrush}" FontSize="15"  Margin="9,0,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="false">
+                                <Setter Property="Visibility" Value="Collapsed" TargetName="SquareCheckBoxChecked"/>
+                                <Setter Property="Visibility" Value="Visible" TargetName="SquareCheckBoxUnchecked"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="Visibility" Value="Collapsed" TargetName="CheckedNormal"/>
+                                <Setter Property="Visibility" Value="Collapsed" TargetName="UncheckedNormal"/>
+                                <Setter Property="Visibility" Value="Visible" TargetName="CheckedHover"/>
+                                <Setter Property="Visibility" Value="Visible" TargetName="UncheckedHover"/>
+                                <Setter Property="Foreground" Value="{StaticResource KinectBlueBrush}" TargetName="SquareCheckBoxText"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
     <Grid>
-        <Grid x:Name="GridPrincipalApp" Visibility="Collapsed" Background="White">
-            <TextBlock x:Name="txtMensaje" 
-                       Text="ESPERANDO VOZ..." 
-                       FontSize="72" 
-                       FontWeight="Bold"
-                       Foreground="#222222"
-                       HorizontalAlignment="Center" 
-                       VerticalAlignment="Center" 
-                       TextAlignment="Center"/>
 
-            <TextBlock Name="statusBarText" 
-                       VerticalAlignment="Bottom" 
-                       HorizontalAlignment="Left" 
-                       Margin="10" 
-                       Foreground="Gray" 
-                       FontSize="12"/>
-        </Grid>
-
-        <Grid x:Name="GridInicioSplash" Visibility="Visible">
-            <Grid.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#52318f" Offset="0.0"/>
-                    <GradientStop Color="#1e1e1e" Offset="1.0"/>
-                </LinearGradientBrush>
-            </Grid.Background>
-
-            <Image Source="Images\Logo.png" 
-                   Height="45" 
-                   HorizontalAlignment="Right" 
-                   VerticalAlignment="Top" 
-                   Margin="0,15,15,0">
-                <Image.Effect>
-                    <DropShadowEffect BlurRadius="15" Color="White" Opacity="0.5"/>
-                </Image.Effect>
-            </Image>
-
-            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-
-                <Image Source="Images\Right_Fit_Logo.png" 
-                       Height="280" 
-                       />
-
-                <TextBlock Text="Right_Fit" 
-                           FontSize="90" 
-                           FontWeight="ExtraBold" 
-                           Foreground="White" 
-                           TextAlignment="Center"
-                           FontFamily="Segoe UI Light">
-                    <TextBlock.Effect>
-                        <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                    </TextBlock.Effect>
-                </TextBlock>
-
-                <TextBlock Text="Entrena Inteligente." 
-                           FontSize="20" 
-                           Foreground="#cccccc" 
-                           TextAlignment="Center" 
-                           Margin="0,10,0,0"/>
-
-            </StackPanel>
-        </Grid>
+        
         <Grid x:Name="GridSeleccion_Usuario" Visibility="Visible">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
@@ -88,7 +70,7 @@
    FontSize="90" 
    FontWeight="ExtraBold" 
    Foreground="White" 
-   FontFamily="Segoe UI Light" Height="128" Margin="240,38,240,418">
+   FontFamily="Segoe UI Light" Margin="240,38,192,389">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect>
@@ -96,14 +78,14 @@
             <TextBlock Text="Diga su número de Usuario:" 
    FontSize="20" 
    Foreground="#cccccc" 
-   TextAlignment="Center" Margin="0,166,0,381" 
+   TextAlignment="Center" Margin="0,166,0,329" 
    />
 
             <TextBlock Text="1" 
 FontSize="90" 
 FontWeight="ExtraBold" 
 Foreground="White" 
-FontFamily="Segoe UI Light" Height="128" Margin="80,255,670,201">
+FontFamily="Segoe UI Light" Height="128" Margin="80,255,595,201">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect>
@@ -113,7 +95,7 @@ FontFamily="Segoe UI Light" Height="128" Margin="80,255,670,201">
 FontSize="90" 
 FontWeight="ExtraBold" 
 Foreground="White" 
-FontFamily="Segoe UI Light" Height="128" Margin="375,255,375,201">
+FontFamily="Segoe UI Light" Height="128" Margin="373,255,301,201">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect>
@@ -123,14 +105,73 @@ FontFamily="Segoe UI Light" Height="128" Margin="375,255,375,201">
 FontSize="90" 
 FontWeight="ExtraBold" 
 Foreground="White" 
-FontFamily="Segoe UI Light" Height="128" Margin="672,253,78,203">
+FontFamily="Segoe UI Light" Height="128" Margin="672,253,34,203">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect>
             </TextBlock>
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                
+
             </StackPanel>
+        </Grid>
+
+        <Grid x:Name="GridInicioSplash" Visibility="Visible">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#52318f" Offset="0.0"/>
+                    <GradientStop Color="#1e1e1e" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+
+            <Image Source="Images\Logo.png" 
+           Height="45" 
+           HorizontalAlignment="Right" 
+           VerticalAlignment="Top" 
+           Margin="0,15,15,0">
+                <Image.Effect>
+                    <DropShadowEffect BlurRadius="15" Color="White" Opacity="0.5"/>
+                </Image.Effect>
+            </Image>
+
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                <Image Source="Images\Right_Fit_Logo.png" 
+               Height="280" 
+               />
+
+                <TextBlock Text="Right_Fit" 
+                   FontSize="90" 
+                   FontWeight="ExtraBold" 
+                   Foreground="White" 
+                   TextAlignment="Center"
+                   FontFamily="Segoe UI Light">
+                    <TextBlock.Effect>
+                        <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+
+                <TextBlock Text="Entrena Inteligente." 
+                   FontSize="20" 
+                   Foreground="#cccccc" 
+                   TextAlignment="Center" 
+                   Margin="0,10,0,0"/>
+
+            </StackPanel>
+        </Grid>
+
+        <Grid Name="layoutGrid" Margin="10 0 10 0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+           
+            <Viewbox Grid.Row="1" Stretch="Uniform" HorizontalAlignment="Center">
+                <Image Name="Image" Width="640" Height="480"/>
+            </Viewbox>
+
+
         </Grid>
     </Grid>
 </Window>
