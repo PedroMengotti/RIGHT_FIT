@@ -103,7 +103,8 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
 
         private int Peso_actual;
-        private Ejercicio ejercicio_actual; 
+        private Ejercicio ejercicio_actual;
+        private int usuario;
 
         /// <summary>
         /// Active Kinect sensor.
@@ -310,6 +311,12 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         {
             Peso_actual = 0;
             ejercicio_actual = Ejercicio.none;
+
+            Usuario_confirm3.Visibility = Visibility.Collapsed;
+            Usuario_confirm2.Visibility = Visibility.Collapsed;
+            Usuario_confirm1.Visibility = Visibility.Collapsed;
+            GridConfirmar_Usuario.Visibility = Visibility.Collapsed;
+            GridSeleccion_Usuario.Visibility = Visibility.Collapsed;
 
             avatarCabeza = new BitmapImage(new Uri("Images/Eye-head.png", UriKind.Relative));
 
@@ -643,18 +650,40 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                 switch (estado) //Seleccion_Usuario
                 {
                     case Estado.Seleccion_Usuario:      //Seleccion de Usuario (falta files)
+                        GridSeleccion_Usuario.Visibility = Visibility.Visible;
                         switch (palabraDetectada)
                         {
                             case "uno":
+                                usuario = 1;
                                 estado = Estado.Confirm_Usuario;
+
+                                // Usamos Dispatcher para que WPF nos deje actualizar la pantalla
+                                Dispatcher.Invoke(() => {
+                                    GridConfirmar_Usuario.Visibility = Visibility.Visible;
+                                    Usuario_confirm1.Visibility = Visibility.Visible;
+                                    // Ocultamos la selección de fondo para que no se superpongan
+//                                    GridSeleccion_Usuario.Visibility = Visibility.Collapsed;
+                                });
                                 break;
+
                             case "dos":
+                                usuario = 2;
                                 estado = Estado.Confirm_Usuario;
+                                Dispatcher.Invoke(() => {
+                                    GridConfirmar_Usuario.Visibility = Visibility.Visible;
+                                    Usuario_confirm2.Visibility = Visibility.Visible;
+//                                    GridSeleccion_Usuario.Visibility = Visibility.Collapsed;
+                                });
                                 break;
+
                             case "tres":
+                                usuario = 3;
                                 estado = Estado.Confirm_Usuario;
-                                break;
-                            default:
+                                Dispatcher.Invoke(() => {
+                                    GridConfirmar_Usuario.Visibility = Visibility.Visible;
+                                    Usuario_confirm3.Visibility = Visibility.Visible;
+//                                    GridSeleccion_Usuario.Visibility = Visibility.Collapsed;
+                                });
                                 break;
                         }
                         break;
@@ -662,15 +691,32 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                     case Estado.Confirm_Usuario:        //Confirmacion de Usuario
                         switch (palabraDetectada)
                         {
-                            // falta control Grid
                             case "si":
                                 estado = Estado.Menu;
-                                break;
-                            case "no":
-                                estado = Estado.Seleccion_Usuario;
+                                Dispatcher.Invoke(() => {
+                                    // Limpiamos la confirmación
+                                    Usuario_confirm3.Visibility = Visibility.Collapsed;
+                                    Usuario_confirm2.Visibility = Visibility.Collapsed;
+                                    Usuario_confirm1.Visibility = Visibility.Collapsed;
+                                    GridConfirmar_Usuario.Visibility = Visibility.Collapsed;
+
+                                    // AQUÍ DEBERÍAS MOSTRAR EL MENÚ SIGUIENTE
+                                    // GridMenu.Visibility = Visibility.Visible; 
+                                });
                                 break;
 
-                            default:
+                            case "no":
+                                estado = Estado.Seleccion_Usuario; // Volvemos al estado anterior
+                                Dispatcher.Invoke(() => {
+                                    // Limpiamos la confirmación
+                                    Usuario_confirm3.Visibility = Visibility.Collapsed;
+                                    Usuario_confirm2.Visibility = Visibility.Collapsed;
+                                    Usuario_confirm1.Visibility = Visibility.Collapsed;
+                                    GridConfirmar_Usuario.Visibility = Visibility.Collapsed;
+
+                                    // ¡IMPORTANTE! Volvemos a mostrar la pantalla principal
+                                    GridSeleccion_Usuario.Visibility = Visibility.Visible;
+                                });
                                 break;
                         }
                         break;

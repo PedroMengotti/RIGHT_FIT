@@ -1,6 +1,7 @@
-﻿<Window x:Class="Microsoft.Samples.Kinect.SpeechBasics.MainWindow"
+﻿<Window
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:av="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="av" x:Class="Microsoft.Samples.Kinect.SpeechBasics.MainWindow"
         Title="Kinect Biceps Tracker" Height="600" Width="800"
         Loaded="WindowLoaded" Closing="WindowClosing"
         Background="White">
@@ -47,8 +48,8 @@
         </Style>
     </Window.Resources>
     <Grid>
-
         
+
         <Grid x:Name="GridSeleccion_Usuario" Visibility="Visible">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
@@ -110,12 +111,42 @@ FontFamily="Segoe UI Light" Height="128" Margin="672,253,34,203">
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect>
             </TextBlock>
-            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-
-            </StackPanel>
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Grid>
 
-        <Grid x:Name="GridInicioSplash" Visibility="Visible">
+        <Grid Name="GridConfirmar_Usuario" Margin="10 0 10 0">
+            <TextBlock Text="Confirmar Usuario?" 
+                FontSize="20" 
+                Foreground="#cccccc" 
+                TextAlignment="Center" Margin="10,458,-10,36" 
+                />
+        </Grid>
+
+       
+            <TextBlock Name="Usuario_confirm1" Text="-" 
+        FontSize="100" 
+        Foreground="#cccccc" 
+        TextAlignment="Center" Margin="-240,292,362,201" 
+        />
+
+
+        
+            <TextBlock Name="Usuario_confirm2" Text="-" 
+        FontSize="100" 
+        Foreground="#cccccc" 
+        TextAlignment="Center" Margin="55,292,67,201" 
+        />
+
+
+            <TextBlock Name="Usuario_confirm3" Text="-" 
+        FontSize="100" 
+        Foreground="#cccccc" 
+        TextAlignment="Center" Margin="356,292,-234,201" 
+        />
+       
+
+
+        <Grid x:Name="GridInicioSplash" Visibility="Visible" av:IsHidden="True">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                     <GradientStop Color="#52318f" Offset="0.0"/>
@@ -159,16 +190,16 @@ FontFamily="Segoe UI Light" Height="128" Margin="672,253,34,203">
             </StackPanel>
         </Grid>
 
-        <Grid Name="layoutGrid" Margin="10 0 10 0">
+        <Grid x:Name="layoutGrid" Margin="10 0 10 0" av:IsHidden="True">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-           
+
             <Viewbox Grid.Row="1" Stretch="Uniform" HorizontalAlignment="Center">
-                <Image Name="Image" Width="640" Height="480"/>
+                <Image x:Name="Image" Width="640" Height="480"/>
             </Viewbox>
 
 
