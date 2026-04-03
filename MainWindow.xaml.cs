@@ -19,6 +19,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
     using System.Windows;
     using System.Windows.Documents;
     using System.Windows.Media;
+    using System.Windows.Media.Imaging;
 
     /// <summary>
     /// Interaction logic for MainWindow.xaml
@@ -27,6 +28,8 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         Justification = "In a full-fledged application, the SpeechRecognitionEngine object should be properly disposed. For the sake of simplicity, we're omitting that code in this sample.")]
     public partial class MainWindow : Window
     {
+
+        private BitmapImage avatarCabeza;
 
         /// <summary>
         /// Width of output drawing
@@ -71,7 +74,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         /// <summary>
         /// Pen used for drawing bones that are currently tracked
         /// </summary>
-        private readonly Pen trackedBonePen = new Pen(Brushes.Green, 6);
+        private readonly Pen trackedBonePen = new Pen(Brushes.Black, 12);
 
         /// <summary>
         /// Pen used for drawing bones that are currently inferred
@@ -308,6 +311,8 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             Peso_actual = 0;
             ejercicio_actual = Ejercicio.none;
 
+            avatarCabeza = new BitmapImage(new Uri("Images/Eye-head.png", UriKind.Relative));
+
             // Create the drawing group we'll use for drawing
             this.drawingGroup = new DrawingGroup();
 
@@ -481,7 +486,17 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         private void DrawBonesAndJoints(Skeleton skeleton, DrawingContext drawingContext)
         {
             // Render Torso
-            this.DrawBone(skeleton, drawingContext, JointType.Head, JointType.ShoulderCenter);
+            //this.DrawBone(skeleton, drawingContext, JointType.Head, JointType.ShoulderCenter);
+
+            Joint cabeza = skeleton.Joints[JointType.Head];
+            if (cabeza.TrackingState == JointTrackingState.Tracked)
+            {
+                Point pCabeza = this.SkeletonPointToScreen(cabeza.Position);
+
+                // Rect(X, Y, Ancho, Alto). Restamos la mitad del ancho/alto a X e Y para que el centro de la imagen coincida con la articulación.
+                Rect rectCabeza = new Rect(pCabeza.X - 40, pCabeza.Y - 40, 80, 80);
+                drawingContext.DrawImage(this.avatarCabeza, rectCabeza);
+            }
             this.DrawBone(skeleton, drawingContext, JointType.ShoulderCenter, JointType.ShoulderLeft);
             this.DrawBone(skeleton, drawingContext, JointType.ShoulderCenter, JointType.ShoulderRight);
             this.DrawBone(skeleton, drawingContext, JointType.ShoulderCenter, JointType.Spine);
