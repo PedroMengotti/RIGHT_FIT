@@ -56,6 +56,8 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         /// </summary>
         private const double ClipBoundsThickness = 10;
 
+        private const double JointThicknessMano = 15;
+
         /// <summary>
         /// Brush used to draw skeleton center point
         /// </summary>
@@ -120,6 +122,8 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         /// List of all UI span elements used to select recognized text.
         /// </summary>
         private List<Span> recognitionSpans;
+
+
 
 
         /// <summary>
@@ -368,7 +372,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
 
 //            GridPrincipalApp.Visibility = Visibility.Collapsed;
-            await Task.Delay(3500);
+            await Task.Delay(35000);
             GridInicioSplash.Visibility = Visibility.Collapsed;
             GridSeleccion_Usuario.Visibility = Visibility.Visible;
 
@@ -496,12 +500,15 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             //this.DrawBone(skeleton, drawingContext, JointType.Head, JointType.ShoulderCenter);
 
             Joint cabeza = skeleton.Joints[JointType.Head];
+            Joint mano_der = skeleton.Joints[JointType.HandRight];
+            Joint mano_izq = skeleton.Joints[JointType.HandLeft];
+
             if (cabeza.TrackingState == JointTrackingState.Tracked)
             {
                 Point pCabeza = this.SkeletonPointToScreen(cabeza.Position);
 
                 // Rect(X, Y, Ancho, Alto). Restamos la mitad del ancho/alto a X e Y para que el centro de la imagen coincida con la articulación.
-                Rect rectCabeza = new Rect(pCabeza.X - 40, pCabeza.Y - 40, 80, 80);
+                Rect rectCabeza = new Rect(pCabeza.X - 60, pCabeza.Y - 60, 105, 105);
                 drawingContext.DrawImage(this.avatarCabeza, rectCabeza);
             }
             this.DrawBone(skeleton, drawingContext, JointType.ShoulderCenter, JointType.ShoulderLeft);
@@ -535,10 +542,16 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             foreach (Joint joint in skeleton.Joints)
             {
                 Brush drawBrush = null;
+                double grosorActual = JointThickness;
 
                 if (joint.TrackingState == JointTrackingState.Tracked)
                 {
                     drawBrush = this.trackedJointBrush;
+                    if (joint.JointType == JointType.HandLeft || joint.JointType == JointType.HandRight)
+                    {
+                        grosorActual = JointThicknessMano;
+                        drawBrush = Brushes.Black;
+                    }
                 }
                 else if (joint.TrackingState == JointTrackingState.Inferred)
                 {
@@ -547,7 +560,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
                 if (drawBrush != null)
                 {
-                    drawingContext.DrawEllipse(drawBrush, null, this.SkeletonPointToScreen(joint.Position), JointThickness, JointThickness);
+                    drawingContext.DrawEllipse(drawBrush, null, this.SkeletonPointToScreen(joint.Position), grosorActual, grosorActual);
                 }
             }
         }

@@ -146,7 +146,7 @@ FontFamily="Segoe UI Light" Height="128" Margin="672,253,34,203">
        
 
 
-        <Grid x:Name="GridInicioSplash" Visibility="Visible" av:IsHidden="True">
+        <Grid x:Name="GridInicioSplash" Visibility="Visible">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                     <GradientStop Color="#52318f" Offset="0.0"/>
@@ -190,7 +190,7 @@ FontFamily="Segoe UI Light" Height="128" Margin="672,253,34,203">
             </StackPanel>
         </Grid>
 
-        <Grid x:Name="layoutGrid" Margin="10 0 10 0" av:IsHidden="True">
+        <Grid x:Name="layoutGrid" Margin="10 0 10 0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
