@@ -28,6 +28,9 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         Justification = "In a full-fledged application, the SpeechRecognitionEngine object should be properly disposed. For the sake of simplicity, we're omitting that code in this sample.")]
     public partial class MainWindow : Window
     {
+        //Variables a toquetear perrsonalización:
+        int size_cabeza = 105;       //Tamaño cabeza avatar
+        int rise_cabeza = 60;       //Cuanto se levanta la cabeza
 
         private BitmapImage avatarCabeza;
 
@@ -54,7 +57,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         /// <summary>
         /// Thickness of clip edge rectangles
         /// </summary>
-        private const double ClipBoundsThickness = 10;
+        private const double ClipBoundsThickness = 10; 
 
         private const double JointThicknessMano = 15;
 
@@ -508,7 +511,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                 Point pCabeza = this.SkeletonPointToScreen(cabeza.Position);
 
                 // Rect(X, Y, Ancho, Alto). Restamos la mitad del ancho/alto a X e Y para que el centro de la imagen coincida con la articulación.
-                Rect rectCabeza = new Rect(pCabeza.X - 60, pCabeza.Y - 60, 105, 105);
+                Rect rectCabeza = new Rect(pCabeza.X - rise_cabeza, pCabeza.Y - rise_cabeza, size_cabeza, size_cabeza);
                 drawingContext.DrawImage(this.avatarCabeza, rectCabeza);
             }
             this.DrawBone(skeleton, drawingContext, JointType.ShoulderCenter, JointType.ShoulderLeft);
@@ -567,8 +570,13 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
         private Point SkeletonPointToScreen(SkeletonPoint skelpoint)
         {
+            // ESCUDO: Si el sensor es nulo (porque estamos cerrando la app), salimos sin hacer nada.
+            if (this.sensor == null)
+            {
+                return new Point(0, 0);
+            }
+
             // Convert point to depth space.  
-            // We are not using depth directly, but we do want the points in our 640x480 output resolution.
             DepthImagePoint depthPoint = this.sensor.CoordinateMapper.MapSkeletonPointToDepthPoint(skelpoint, DepthImageFormat.Resolution640x480Fps30);
             return new Point(depthPoint.X, depthPoint.Y);
         }
