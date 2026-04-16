@@ -33,10 +33,14 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
     {
         //Variables a toquetear perrsonalización:
         int t_pantalla_inicio = 1;   //tiempo que está la pantalla de inicio en segundos
-        int size_cabeza = 105;       //Tamaño cabeza avatar
-        int rise_cabeza = 60;       //Cuanto se levanta la cabeza
+        int size_cabeza = 105;       //Tamaño cabeza avatar 105
+        int rise_cabeza = 60;       //Cuanto se levanta la cabeza 60
 
         private BitmapImage avatarCabeza;
+
+
+        //Variable para contar repeticiones:
+        private int repeticiones;
 
         //Variables para el uso de cronómetro:
         private DispatcherTimer timerUI;      // El reloj que actualiza la pantalla
@@ -511,7 +515,8 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                             Joint manoDer = skel.Joints[JointType.HandRight];
                             Joint hombroDer = skel.Joints[JointType.ShoulderRight];
                             Joint codoDer = skel.Joints[JointType.ElbowRight];
-
+                            Joint caderaDer = skel.Joints[JointType.HipRight];
+                            Joint caderaIzq = skel.Joints[JointType.HipLeft];
                             Joint manoIzq = skel.Joints[JointType.HandLeft];
                             Joint hombroIzq = skel.Joints[JointType.ShoulderLeft];
                             Joint codoIzq = skel.Joints[JointType.ElbowLeft];
@@ -521,6 +526,9 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                 codoDer.TrackingState == JointTrackingState.Tracked)
                             {
                                 // Posiciones en el eje Y (Altura en metros)
+                                float alturaCaderaIzq = caderaIzq.Position.Y;
+                                float alturaCaderaDer = caderaDer.Position.Y;
+
                                 float alturaManoDer = manoDer.Position.Y;
                                 float alturaCodoDer = codoDer.Position.Y;
                                 float alturaHombroDer = hombroDer.Position.Y;
@@ -528,18 +536,20 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                 float alturaCodoIzq = codoIzq.Position.Y;
                                 float alturaHombroIzq = hombroIzq.Position.Y;
 
-                                switch (estado)
+                                switch (estado) ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
                                 {
                                     case Estado.Inicio_Biceps:
+                                        repeticiones = 0;
                                         // El usuario ha dicho "preparado". Esperamos a que baje el brazo por completo.
                                         // Si la mano está al menos 15 cm (0.15f) por debajo del codo:
-                                        if ((alturaManoDer < alturaCodoDer - 0.15f) && (alturaManoIzq < alturaCodoIzq - 0.15f))
+                                        if ((alturaManoDer < alturaCaderaDer - 0.15f) && (alturaManoIzq < alturaCaderaIzq - 0.15f))
                                         {
                                             estado = Estado.Biceps_Pose_1; // Brazo abajo, listo para subir
 
                                             Dispatcher.Invoke(() => {
-                                                // Aquí puedes poner un TextBlock que diga "¡Sube el peso!"
-                                                //txtMensaje.Text = "¡SUBE!"; // (Asegúrate de tener un TextBlock para mensajes)
+                                            GridBicepsPose1.Visibility = Visibility.Collapsed;
+                                            GridBicepsPose2.Visibility = Visibility.Visible;
+
                                             });
                                         }
                                         break;
@@ -547,37 +557,28 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                     case Estado.Biceps_Pose_1:
                                         // El usuario tiene el brazo abajo. Esperamos a que lo suba.
                                         // Si la mano pasa por encima del codo (flexión):
-                                        if ((alturaManoDer > alturaCodoDer + 0.05f) && (alturaManoIzq > alturaCodoIzq + 0.05f))
+                                        if ((alturaManoDer > alturaHombroDer + 0.05f) && (alturaManoIzq > alturaHombroIzq + 0.05f))
                                         {
                                             estado = Estado.Biceps_Pose_2; // Brazo arriba
+                                            repeticiones++;
 
                                             Dispatcher.Invoke(() => {
-                                               // txtMensaje.Text = "¡BAJA!";
+                                                GridBicepsPose1.Visibility = Visibility.Visible;
+                                                GridBicepsPose2.Visibility = Visibility.Collapsed;
                                             });
                                         }
                                         break;
 
                                     case Estado.Biceps_Pose_2:
                                         // El usuario tiene el brazo arriba. Esperamos a que vuelva a bajar para contar una repetición.
-                                        if (alturaManoDer < alturaCodoDer - 0.15f)
+                                        if ((alturaManoDer < alturaCaderaDer - 0.15f) && (alturaManoIzq < alturaCaderaIzq - 0.15f))
                                         {
-                                            // ¡Repetición completada!
-                                            // Aquí podrías sumar 1 a un contador de repeticiones.
-
-                                            /* Ejemplo si tuvieras una variable 'repeticiones':
-                                            repeticiones++;
-                                            if(repeticiones >= 10) {
-                                                estado = Estado.Biceps_Fin;
-                                            } else {
-                                                estado = Estado.Biceps_Pose_1; // Vuelve a empezar el ciclo
-                                            }
-                                            */
-
-                                            // Por ahora, lo mandamos de vuelta a Pose_1 para que siga haciendo el ejercicio
-                                            estado = Estado.Biceps_Pose_1;
+                                            estado = Estado.Biceps_Pose_1; // Brazo abajo, listo para subir
 
                                             Dispatcher.Invoke(() => {
-                                              //  txtMensaje.Text = "¡BUENA! OTRA VEZ: ¡SUBE!";
+                                                GridBicepsPose1.Visibility = Visibility.Collapsed;
+                                                GridBicepsPose2.Visibility = Visibility.Visible;
+
                                             });
                                         }
                                         break;
@@ -907,6 +908,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                     case Estado.Inicio_Biceps:          //inicio biceps
                         Dispatcher.Invoke(() => {
                             GridCronometro.Visibility = Visibility.Visible; // Mostramos el reloj
+                            GridBicepsPose2.Visibility = Visibility.Collapsed;
                         });
 
                         // ¡Arrancamos el reloj!

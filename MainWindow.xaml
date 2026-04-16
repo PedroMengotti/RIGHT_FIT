@@ -53,7 +53,32 @@
 
     <Grid>
 
-        <Grid x:Name="GridBicepsPose1" Visibility="Visible">
+        <Grid x:Name="GridBicepsPose2" Visibility="Visible">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#52318f" Offset="0.0"/>
+                    <GradientStop Color="#1e1e1e" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+
+            <TextBlock FontSize="35" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,4,359,423">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect><Run Language="es-es" Text="Curl de Biceps" /></TextBlock>
+            <Image Margin="610,437,110,10" Source="/Images/Biceps_pose_1.png" Opacity="0.3" Stretch="Fill"/>
+            <Image Margin="260,45,260,10" Source="/Images/Biceps_pose2.png" Opacity="0.3" Stretch="Fill"/>
+            <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,45,80,459">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect><Run Language="es-es" Text="Serie:"/></TextBlock>
+            <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,88,80,423">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect><Run Language="es-es" Text="Peso:"/></TextBlock>
+        </Grid>
+
+
+        <Grid x:Name="GridBicepsPose1" Visibility="Visible" av:IsHidden="True">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                     <GradientStop Color="#52318f" Offset="0.0"/>
@@ -80,7 +105,7 @@
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Language="es-es" Text="Peso:"/></TextBlock>
         </Grid>
-        
+
         <Grid x:Name="GridSeleccionPeso" Visibility="Visible" av:IsHidden="True">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
@@ -193,13 +218,13 @@
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Grid>
 
-        <Grid Name="GridConfirmar_Usuario" Margin="10 0 10 0" av:IsHidden="True">
+        <Grid x:Name="GridConfirmar_Usuario" Margin="10 0 10 0" av:IsHidden="True">
             <TextBlock Text="Confirmar Usuario?" FontSize="20" Foreground="#cccccc" TextAlignment="Center" Margin="10,458,-10,36"/>
         </Grid>
 
-        <TextBlock Name="Usuario_confirm1" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="-240,292,362,201" av:IsHidden="True"/>
-        <TextBlock Name="Usuario_confirm2" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="55,292,67,201" av:IsHidden="True"/>
-        <TextBlock Name="Usuario_confirm3" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="356,292,-234,201" av:IsHidden="True"/>
+        <TextBlock x:Name="Usuario_confirm1" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="-240,292,362,201" av:IsHidden="True"/>
+        <TextBlock x:Name="Usuario_confirm2" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="55,292,67,201" av:IsHidden="True"/>
+        <TextBlock x:Name="Usuario_confirm3" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="356,292,-234,201" av:IsHidden="True"/>
 
         <Grid x:Name="GridInicioSplash" Visibility="Visible" av:IsHidden="True">
             <Grid.Background>
@@ -226,7 +251,7 @@
             </StackPanel>
         </Grid>
 
-        <Grid x:Name="GridCronometro" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="20,20,0,0" Visibility="Collapsed">
+        <Grid x:Name="GridCronometro" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="20,20,0,0" Visibility="Collapsed" av:IsHidden="True">
             <StackPanel>
                 <TextBlock Text="TIEMPO" Foreground="#cccccc" FontSize="20" FontWeight="Bold"/>
                 <TextBlock x:Name="txtTiempoCronometro" Text="00:00.00" Foreground="White" FontSize="50" FontFamily="Consolas">
@@ -249,7 +274,11 @@
                 <Image x:Name="Image" Width="640" Height="480"/>
             </Viewbox>
         </Grid>
-       
+        <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,399,-62,28">
+            <TextBlock.Effect>
+                <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+            </TextBlock.Effect><Run Language="es-es" Text="Siguiente pose:"/></TextBlock>
+
 
     </Grid>
 </Window>
