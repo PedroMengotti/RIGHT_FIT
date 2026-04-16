@@ -21,6 +21,9 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
     using System.Windows.Media;
     using System.Windows.Media.Imaging;
 
+    using System.Windows.Threading;
+    using System.Diagnostics;
+
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
@@ -29,10 +32,16 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
     public partial class MainWindow : Window
     {
         //Variables a toquetear perrsonalización:
+        int t_pantalla_inicio = 1;   //tiempo que está la pantalla de inicio en segundos
         int size_cabeza = 105;       //Tamaño cabeza avatar
         int rise_cabeza = 60;       //Cuanto se levanta la cabeza
 
         private BitmapImage avatarCabeza;
+
+        //Variables para el uso de cronómetro:
+        private DispatcherTimer timerUI;      // El reloj que actualiza la pantalla
+        private Stopwatch cronometroInterno;  // El motor matemático exacto que mide el tiempo
+        private List<TimeSpan> tiemposGuardados; // Una lista para guardar tus récords
 
         /// <summary>
         /// Width of output drawing
@@ -309,6 +318,17 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             return numeros;
         }
 
+
+        //Actualización de cronometro:
+        private void TimerUI_Tick(object sender, EventArgs e)
+        {
+            // Obtenemos el tiempo exacto que ha pasado
+            TimeSpan tiempoTranscurrido = cronometroInterno.Elapsed;
+
+            // Le damos formato: Minutos:Segundos.Centésimas (Ej: 01:25.43)
+            txtTiempoCronometro.Text = tiempoTranscurrido.ToString(@"mm\:ss\.ff");
+        }
+
         /// <summary>
         /// Execute initialization tasks.
         /// </summary>
@@ -318,6 +338,15 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         {
             Peso_actual = 0;
             ejercicio_actual = Ejercicio.none;
+
+            //para cronómetro:
+            tiemposGuardados = new List<TimeSpan>();
+            cronometroInterno = new Stopwatch();
+
+            // Configuramos el timer para que actualice la pantalla cada poco tiempo (ej: cada 50 milisegundos)
+            timerUI = new DispatcherTimer();
+            timerUI.Interval = TimeSpan.FromMilliseconds(50);
+            timerUI.Tick += TimerUI_Tick;
 
             Usuario_confirm3.Visibility = Visibility.Collapsed;
             Usuario_confirm2.Visibility = Visibility.Collapsed;
@@ -334,7 +363,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             this.imageSource = new DrawingImage(this.drawingGroup);
 
             // Display the drawing using our image control
-            Image.Source = this.imageSource;
+           Image.Source = this.imageSource;
 
             // Look through all sensors and start the first connected one.
             // This requires that a Kinect is connected at the time of app startup.
@@ -375,7 +404,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
 
 //            GridPrincipalApp.Visibility = Visibility.Collapsed;
-            await Task.Delay(35000);
+            await Task.Delay(t_pantalla_inicio*1000);
             GridInicioSplash.Visibility = Visibility.Collapsed;
             GridSeleccion_Usuario.Visibility = Visibility.Visible;
 
@@ -478,7 +507,84 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                         if (skel.TrackingState == SkeletonTrackingState.Tracked)
                         {
                             this.DrawBonesAndJoints(skel, dc);
+                            // extraemos las articulaciones para bíceps
+                            Joint manoDer = skel.Joints[JointType.HandRight];
+                            Joint hombroDer = skel.Joints[JointType.ShoulderRight];
+                            Joint codoDer = skel.Joints[JointType.ElbowRight];
+
+                            Joint manoIzq = skel.Joints[JointType.HandLeft];
+                            Joint hombroIzq = skel.Joints[JointType.ShoulderLeft];
+                            Joint codoIzq = skel.Joints[JointType.ElbowLeft];
+
+                            // Solo calculamos si la cámara está viendo el brazo claramente
+                            if (manoDer.TrackingState == JointTrackingState.Tracked &&
+                                codoDer.TrackingState == JointTrackingState.Tracked)
+                            {
+                                // Posiciones en el eje Y (Altura en metros)
+                                float alturaManoDer = manoDer.Position.Y;
+                                float alturaCodoDer = codoDer.Position.Y;
+                                float alturaHombroDer = hombroDer.Position.Y;
+                                float alturaManoIzq = manoIzq.Position.Y;
+                                float alturaCodoIzq = codoIzq.Position.Y;
+                                float alturaHombroIzq = hombroIzq.Position.Y;
+
+                                switch (estado)
+                                {
+                                    case Estado.Inicio_Biceps:
+                                        // El usuario ha dicho "preparado". Esperamos a que baje el brazo por completo.
+                                        // Si la mano está al menos 15 cm (0.15f) por debajo del codo:
+                                        if ((alturaManoDer < alturaCodoDer - 0.15f) && (alturaManoIzq < alturaCodoIzq - 0.15f))
+                                        {
+                                            estado = Estado.Biceps_Pose_1; // Brazo abajo, listo para subir
+
+                                            Dispatcher.Invoke(() => {
+                                                // Aquí puedes poner un TextBlock que diga "¡Sube el peso!"
+                                                //txtMensaje.Text = "¡SUBE!"; // (Asegúrate de tener un TextBlock para mensajes)
+                                            });
+                                        }
+                                        break;
+
+                                    case Estado.Biceps_Pose_1:
+                                        // El usuario tiene el brazo abajo. Esperamos a que lo suba.
+                                        // Si la mano pasa por encima del codo (flexión):
+                                        if ((alturaManoDer > alturaCodoDer + 0.05f) && (alturaManoIzq > alturaCodoIzq + 0.05f))
+                                        {
+                                            estado = Estado.Biceps_Pose_2; // Brazo arriba
+
+                                            Dispatcher.Invoke(() => {
+                                               // txtMensaje.Text = "¡BAJA!";
+                                            });
+                                        }
+                                        break;
+
+                                    case Estado.Biceps_Pose_2:
+                                        // El usuario tiene el brazo arriba. Esperamos a que vuelva a bajar para contar una repetición.
+                                        if (alturaManoDer < alturaCodoDer - 0.15f)
+                                        {
+                                            // ¡Repetición completada!
+                                            // Aquí podrías sumar 1 a un contador de repeticiones.
+
+                                            /* Ejemplo si tuvieras una variable 'repeticiones':
+                                            repeticiones++;
+                                            if(repeticiones >= 10) {
+                                                estado = Estado.Biceps_Fin;
+                                            } else {
+                                                estado = Estado.Biceps_Pose_1; // Vuelve a empezar el ciclo
+                                            }
+                                            */
+
+                                            // Por ahora, lo mandamos de vuelta a Pose_1 para que siga haciendo el ejercicio
+                                            estado = Estado.Biceps_Pose_1;
+
+                                            Dispatcher.Invoke(() => {
+                                              //  txtMensaje.Text = "¡BUENA! OTRA VEZ: ¡SUBE!";
+                                            });
+                                        }
+                                        break;
+                                }
+                            
                         }
+                    }
                         else if (skel.TrackingState == SkeletonTrackingState.PositionOnly)
                         {
                             dc.DrawEllipse(
@@ -682,7 +788,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                 Dispatcher.Invoke(() => {
                                     GridConfirmar_Usuario.Visibility = Visibility.Visible;
                                     Usuario_confirm1.Visibility = Visibility.Visible;
-                                    // Ocultamos la selección de fondo para que no se superpongan
+                                    
 //                                    GridSeleccion_Usuario.Visibility = Visibility.Collapsed;
                                 });
                                 break;
@@ -719,10 +825,11 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                     Usuario_confirm3.Visibility = Visibility.Collapsed;
                                     Usuario_confirm2.Visibility = Visibility.Collapsed;
                                     Usuario_confirm1.Visibility = Visibility.Collapsed;
+                                    GridSeleccion_Usuario.Visibility = Visibility.Collapsed;
                                     GridConfirmar_Usuario.Visibility = Visibility.Collapsed;
 
-                                    // AQUÍ DEBERÍAS MOSTRAR EL MENÚ SIGUIENTE
-                                    // GridMenu.Visibility = Visibility.Visible; 
+                                    //Visibilidad
+                                    GridMenuAccion.Visibility = Visibility.Visible;
                                 });
                                 break;
 
@@ -747,9 +854,23 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                             // falta control Grid
                             case "entrenar":
                                 estado = Estado.Select_Ej;
+                                GridMenuAccion.Visibility = Visibility.Collapsed;
+                                GridVerProgreso.Visibility = Visibility.Collapsed;
+
+                                GridSeleccionEj.Visibility = Visibility.Visible;
+                                Dispatcher.Invoke(() => {
+                                    GridCronometro.Visibility = Visibility.Visible; // Mostramos el reloj
+                                });
+
+                                // ¡Arrancamos el reloj!
+                                cronometroInterno.Restart();
+                                timerUI.Start();
+
                                 break;
-                            case "ver progreso":
+                            case "ver progreso":                        //Falta añadir en un futuro el analisis del progreso
                                 estado = Estado.Ver_Progress;
+                                GridVerProgreso.Visibility = Visibility.Visible;
+                                GridMenuAccion.Visibility = Visibility.Collapsed;
                                 break;
                             default:
                                 break;
@@ -761,8 +882,10 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                         {
                             // falta control Grid
                             case "biceps":
+                                GridSeleccionEj.Visibility = Visibility.Collapsed;
                                 ejercicio_actual = Ejercicio.biceps;
                                 estado = Estado.Select_Peso_biceps;
+                                GridSeleccionPeso.Visibility = Visibility.Visible;
                                 break;
                             //case "sentadilla":
                             //    ejercicio_actual = Ejercicio.sentadilla;
@@ -775,14 +898,23 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
                     case Estado.Select_Peso_biceps:            //Seleccion de Peso
                         Peso_actual = ConvertirPalabraAPeso(palabraDetectada);
-                        estado= Estado.Inicio_Biceps;
+                        GridSeleccionPeso.Visibility = Visibility.Collapsed;
+                        estado = Estado.Inicio_Biceps;
 
 
                         break;
 
                     case Estado.Inicio_Biceps:          //inicio biceps
+                        Dispatcher.Invoke(() => {
+                            GridCronometro.Visibility = Visibility.Visible; // Mostramos el reloj
+                        });
 
-                    break;
+                        // ¡Arrancamos el reloj!
+                        cronometroInterno.Restart();
+                        timerUI.Start();
+
+                        estado = Estado.Biceps_Pose_1;
+                        break;
 
                     case Estado.Biceps_Pose_1:          //pose 1 biceps
                         if(palabraDetectada == "listo")
@@ -795,6 +927,24 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                         if (palabraDetectada == "listo")
                         {
                             estado = Estado.Biceps_Fin;
+                            if (palabraDetectada == "listo" || palabraDetectada == "fin")
+                            {
+                                // paramos reloj
+                                cronometroInterno.Stop();
+                                timerUI.Stop();
+
+                                // GUARDAMOS EL TIEMPO EN NUESTRA LISTA
+                                TimeSpan tiempoFinal = cronometroInterno.Elapsed;
+                                tiemposGuardados.Add(tiempoFinal);
+
+                                estado = Estado.Fin_Entreno;
+
+                                // Opcional: Ocultamos el cronómetro de la pantalla
+                                Dispatcher.Invoke(() => {
+                                    GridCronometro.Visibility = Visibility.Collapsed;
+                                });
+                            }
+                            break;
                         }
                         break;
 
