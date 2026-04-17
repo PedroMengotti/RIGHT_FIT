@@ -539,13 +539,12 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                 switch (estado) ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
                                 {
                                     case Estado.Inicio_Biceps:
-                                        repeticiones = 0;
+                                        repeticiones = 1;
                                         // El usuario ha dicho "preparado". Esperamos a que baje el brazo por completo.
                                         // Si la mano está al menos 15 cm (0.15f) por debajo del codo:
                                         if ((alturaManoDer < alturaCaderaDer - 0.15f) && (alturaManoIzq < alturaCaderaIzq - 0.15f))
                                         {
                                             estado = Estado.Biceps_Pose_1; // Brazo abajo, listo para subir
-
                                             Dispatcher.Invoke(() => {
                                             GridBicepsPose1.Visibility = Visibility.Collapsed;
                                             GridBicepsPose2.Visibility = Visibility.Visible;
@@ -560,8 +559,8 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                         if ((alturaManoDer > alturaHombroDer + 0.05f) && (alturaManoIzq > alturaHombroIzq + 0.05f))
                                         {
                                             estado = Estado.Biceps_Pose_2; // Brazo arriba
-                                            repeticiones++;
-
+                                           
+                                            txtRepeticionesB.Text = repeticiones.ToString();
                                             Dispatcher.Invoke(() => {
                                                 GridBicepsPose1.Visibility = Visibility.Visible;
                                                 GridBicepsPose2.Visibility = Visibility.Collapsed;
@@ -573,8 +572,9 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                         // El usuario tiene el brazo arriba. Esperamos a que vuelva a bajar para contar una repetición.
                                         if ((alturaManoDer < alturaCaderaDer - 0.15f) && (alturaManoIzq < alturaCaderaIzq - 0.15f))
                                         {
+                                            repeticiones++;
                                             estado = Estado.Biceps_Pose_1; // Brazo abajo, listo para subir
-
+                                            txtRepeticionesB_Copiar.Text = repeticiones.ToString();
                                             Dispatcher.Invoke(() => {
                                                 GridBicepsPose1.Visibility = Visibility.Collapsed;
                                                 GridBicepsPose2.Visibility = Visibility.Visible;
@@ -911,7 +911,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                             GridBicepsPose2.Visibility = Visibility.Collapsed;
                         });
 
-                        // ¡Arrancamos el reloj!
+                        
                         cronometroInterno.Restart();
                         timerUI.Start();
 

@@ -61,20 +61,25 @@
                 </LinearGradientBrush>
             </Grid.Background>
 
-            <TextBlock FontSize="35" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,4,359,423">
+            <TextBlock x:Name="txtRepeticionesB" Text="0" FontSize="25" Foreground="LimeGreen" Margin="665,44,27,470"/>
+
+            <TextBlock FontSize="35" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="59,29,306,398">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Language="es-es" Text="Curl de Biceps" /></TextBlock>
+                </TextBlock.Effect><Run Language="es-es" Text="Curl de Biceps" />
+            </TextBlock>
             <Image Margin="610,437,110,10" Source="/Images/Biceps_pose_1.png" Opacity="0.3" Stretch="Fill"/>
             <Image Margin="260,45,260,10" Source="/Images/Biceps_pose2.png" Opacity="0.3" Stretch="Fill"/>
             <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,45,80,459">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Language="es-es" Text="Serie:"/></TextBlock>
+                </TextBlock.Effect><Run Language="es-es" Text="Serie:"/>
+            </TextBlock>
             <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,88,80,423">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Language="es-es" Text="Peso:"/></TextBlock>
+                </TextBlock.Effect><Run Language="es-es" Text="Peso:"/>
+            </TextBlock>
         </Grid>
 
 
@@ -89,21 +94,26 @@
             <TextBlock FontSize="35" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,4,359,423">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Language="es-es" Text="Curl de Biceps" /></TextBlock>
+                </TextBlock.Effect><Run Language="es-es" Text="Curl de Biceps" />
+            </TextBlock>
             <Image Margin="260,45,260,10" Source="/Images/Biceps_pose_1.png" Opacity="0.3" Stretch="Fill"/>
             <Image Margin="610,440,106,10" Source="/Images/Biceps_pose2.png" Opacity="0.3" Stretch="Fill"/>
             <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,399,-62,28">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Language="es-es" Text="Siguiente pose:"/></TextBlock>
+                </TextBlock.Effect><Run Language="es-es" Text="Siguiente pose:"/>
+            </TextBlock>
             <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,45,80,459">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Language="es-es" Text="Serie:"/></TextBlock>
-            <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,88,80,423">
+                </TextBlock.Effect><Run Language="es-es" Text="Serie:"/>
+            </TextBlock>
+            <TextBlock  FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,88,80,423">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Language="es-es" Text="Peso:"/></TextBlock>
+                </TextBlock.Effect><Run Language="es-es" Text="Peso:"/>
+            </TextBlock>
+            <TextBlock x:Name="txtRepeticionesB_Copiar" Text="0" FontSize="25" Foreground="LimeGreen" Margin="665,44,27,470"/>
         </Grid>
 
         <Grid x:Name="GridSeleccionPeso" Visibility="Visible" av:IsHidden="True">
@@ -172,7 +182,7 @@
 
             <TextBlock Text="Diga:" FontSize="20" Foreground="#cccccc" TextAlignment="Center" Margin="0,89,0,406"/>
 
-            <TextBlock Text="Ver Progreso        Entrenar" FontSize="50" Foreground="#cccccc" TextAlignment="Center" Margin="-22,203,22,292"/>
+            <TextBlock Text="Ver Progreso         Entrenar" FontSize="50" Foreground="#cccccc" TextAlignment="Center" Margin="-22,203,22,292"/>
             <TextBlock Text="Diga:" FontSize="20" Foreground="#cccccc" TextAlignment="Center" Margin="0,89,0,406"/>
         </Grid>
 
@@ -274,10 +284,6 @@
                 <Image x:Name="Image" Width="640" Height="480"/>
             </Viewbox>
         </Grid>
-        <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,399,-62,28">
-            <TextBlock.Effect>
-                <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-            </TextBlock.Effect><Run Language="es-es" Text="Siguiente pose:"/></TextBlock>
 
 
     </Grid>
