@@ -73,13 +73,14 @@
             <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,45,80,459">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Language="es-es" Text="Serie:"/>
+                </TextBlock.Effect><Run Language="es-es" Text="Rep:"/>
             </TextBlock>
             <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,88,80,423">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Language="es-es" Text="Peso:"/>
             </TextBlock>
+            <TextBlock x:Name="txtPesoA" Text="0" FontSize="25" Foreground="LimeGreen" Margin="665,87,27,427"/>
         </Grid>
 
 
@@ -98,22 +99,22 @@
             </TextBlock>
             <Image Margin="260,45,260,10" Source="/Images/Biceps_pose_1.png" Opacity="0.3" Stretch="Fill"/>
             <Image Margin="610,440,106,10" Source="/Images/Biceps_pose2.png" Opacity="0.3" Stretch="Fill"/>
-            <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,399,-62,28">
+            <TextBlock x:Name ="txtPeso" FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,399,-62,28">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Language="es-es" Text="Siguiente pose:"/>
             </TextBlock>
-            <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,45,80,459">
+            <TextBlock x:Name="txtRepeticiones" FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,45,80,459">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Language="es-es" Text="Serie:"/>
-            </TextBlock>
+                </TextBlock.Effect><Run/><Run Language="es-es" Text="Rep:"/><Run/></TextBlock>
             <TextBlock  FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,88,80,423">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Language="es-es" Text="Peso:"/>
             </TextBlock>
             <TextBlock x:Name="txtRepeticionesB_Copiar" Text="0" FontSize="25" Foreground="LimeGreen" Margin="665,44,27,470"/>
+            <TextBlock x:Name="txtPesoB" Text="0" FontSize="25" Foreground="LimeGreen" Margin="665,87,27,427"/>
         </Grid>
 
         <Grid x:Name="GridSeleccionPeso" Visibility="Visible" av:IsHidden="True">

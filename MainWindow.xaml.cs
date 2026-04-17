@@ -561,6 +561,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                             estado = Estado.Biceps_Pose_2; // Brazo arriba
                                            
                                             txtRepeticionesB.Text = repeticiones.ToString();
+                                            txtPesoB.Text = Peso_actual.ToString();
                                             Dispatcher.Invoke(() => {
                                                 GridBicepsPose1.Visibility = Visibility.Visible;
                                                 GridBicepsPose2.Visibility = Visibility.Collapsed;
@@ -574,6 +575,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                         {
                                             repeticiones++;
                                             estado = Estado.Biceps_Pose_1; // Brazo abajo, listo para subir
+                                            txtPesoA.Text = Peso_actual.ToString();
                                             txtRepeticionesB_Copiar.Text = repeticiones.ToString();
                                             Dispatcher.Invoke(() => {
                                                 GridBicepsPose1.Visibility = Visibility.Collapsed;
@@ -907,6 +909,8 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
                     case Estado.Inicio_Biceps:          //inicio biceps
                         Dispatcher.Invoke(() => {
+                            txtPeso.Visibility= Visibility.Collapsed;
+                            txtRepeticiones.Visibility = Visibility.Collapsed;
                             GridCronometro.Visibility = Visibility.Visible; // Mostramos el reloj
                             GridBicepsPose2.Visibility = Visibility.Collapsed;
                         });
