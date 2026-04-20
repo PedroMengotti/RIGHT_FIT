@@ -926,6 +926,8 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                         if(palabraDetectada == "listo")
                         {
                             estado = Estado.Biceps_Fin;
+                            GridBicepsPose1.Visibility = Visibility.Collapsed;
+                            GridBicepsPose2.Visibility= Visibility.Collapsed;
                         }
                         break;
 
