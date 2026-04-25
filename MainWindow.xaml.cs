@@ -546,8 +546,12 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                         {
                                             estado = Estado.Biceps_Pose_1; // Brazo abajo, listo para subir
                                             Dispatcher.Invoke(() => {
-                                            GridBicepsPose1.Visibility = Visibility.Collapsed;
-                                            GridBicepsPose2.Visibility = Visibility.Visible;
+                                                // GridBicepsPose1.Visibility = Visibility.Collapsed;
+                                                // GridBicepsPose2.Visibility = Visibility.Visible;
+                                                Biceps_start_pose.Visibility = Visibility.Collapsed;
+                                                Bicep_start_pose2.Visibility = Visibility.Collapsed;
+                                                Biceps_final_pose.Visibility = Visibility.Visible;
+                                                Biceps_final_pose2.Visibility = Visibility.Visible;
 
                                             });
                                         }
@@ -555,32 +559,37 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
                                     case Estado.Biceps_Pose_1:
                                         // El usuario tiene el brazo abajo. Esperamos a que lo suba.
-                                        // Si la mano pasa por encima del codo (flexión):
                                         if ((alturaManoDer > alturaHombroDer + 0.05f) && (alturaManoIzq > alturaHombroIzq + 0.05f))
                                         {
                                             estado = Estado.Biceps_Pose_2; // Brazo arriba
-                                           
-                                            txtRepeticionesB.Text = repeticiones.ToString();
-                                            txtPesoB.Text = Peso_actual.ToString();
+
                                             Dispatcher.Invoke(() => {
-                                                GridBicepsPose1.Visibility = Visibility.Visible;
-                                                GridBicepsPose2.Visibility = Visibility.Collapsed;
+                                                // DENTRO DE DISPATCHER:
+                                                txtPesoB.Text = Peso_actual.ToString();
+
+                                                Biceps_start_pose.Visibility = Visibility.Visible;
+                                                Bicep_start_pose2.Visibility = Visibility.Visible;
+                                                Biceps_final_pose.Visibility = Visibility.Collapsed;
+                                                Biceps_final_pose2.Visibility = Visibility.Collapsed;
                                             });
                                         }
                                         break;
 
                                     case Estado.Biceps_Pose_2:
-                                        // El usuario tiene el brazo arriba. Esperamos a que vuelva a bajar para contar una repetición.
+                                       
                                         if ((alturaManoDer < alturaCaderaDer - 0.15f) && (alturaManoIzq < alturaCaderaIzq - 0.15f))
                                         {
                                             repeticiones++;
-                                            estado = Estado.Biceps_Pose_1; // Brazo abajo, listo para subir
-                                            txtPesoA.Text = Peso_actual.ToString();
-                                            txtRepeticionesB_Copiar.Text = repeticiones.ToString();
-                                            Dispatcher.Invoke(() => {
-                                                GridBicepsPose1.Visibility = Visibility.Collapsed;
-                                                GridBicepsPose2.Visibility = Visibility.Visible;
+                                            estado = Estado.Biceps_Pose_1; 
 
+                                            Dispatcher.Invoke(() => {
+                                                // DENTRO DEL DISPATCHER:
+                                                txtRepeticionesB_Copiar.Text = repeticiones.ToString();
+
+                                                Biceps_start_pose.Visibility = Visibility.Collapsed;
+                                                Bicep_start_pose2.Visibility = Visibility.Collapsed;
+                                                Biceps_final_pose.Visibility = Visibility.Visible;
+                                                Biceps_final_pose2.Visibility = Visibility.Visible;
                                             });
                                         }
                                         break;
@@ -787,7 +796,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                 usuario = 1;
                                 estado = Estado.Confirm_Usuario;
 
-                                // Usamos Dispatcher para que WPF nos deje actualizar la pantalla
+                               
                                 Dispatcher.Invoke(() => {
                                     GridConfirmar_Usuario.Visibility = Visibility.Visible;
                                     Usuario_confirm1.Visibility = Visibility.Visible;
@@ -909,13 +918,15 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
                     case Estado.Inicio_Biceps:          //inicio biceps
                         Dispatcher.Invoke(() => {
-                            txtPeso.Visibility= Visibility.Collapsed;
-                            txtRepeticiones.Visibility = Visibility.Collapsed;
-                            GridCronometro.Visibility = Visibility.Visible; // Mostramos el reloj
-                            GridBicepsPose2.Visibility = Visibility.Collapsed;
+                            
+                            GridCronometro.Visibility = Visibility.Visible;
+
+                            Biceps_start_pose.Visibility = Visibility.Visible;
+                            Bicep_start_pose2.Visibility = Visibility.Visible;
+                            Biceps_final_pose.Visibility = Visibility.Collapsed;
+                            Biceps_final_pose2.Visibility = Visibility.Collapsed;
                         });
 
-                        
                         cronometroInterno.Restart();
                         timerUI.Start();
 
@@ -927,7 +938,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                         {
                             estado = Estado.Biceps_Fin;
                             GridBicepsPose1.Visibility = Visibility.Collapsed;
-                            GridBicepsPose2.Visibility= Visibility.Collapsed;
+                           // GridBicepsPose2.Visibility= Visibility.Collapsed;
                         }
                         break;
 
