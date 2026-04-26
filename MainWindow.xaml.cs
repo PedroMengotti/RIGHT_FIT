@@ -559,7 +559,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
                                     case Estado.Biceps_Pose_1:
                                         // El usuario tiene el brazo abajo. Esperamos a que lo suba.
-                                        if ((alturaManoDer > alturaHombroDer + 0.05f) && (alturaManoIzq > alturaHombroIzq + 0.05f))
+                                        if ((alturaManoDer > alturaHombroDer - 0.05f) && (alturaManoIzq > alturaHombroIzq - 0.05f))
                                         {
                                             estado = Estado.Biceps_Pose_2; // Brazo arriba
 
