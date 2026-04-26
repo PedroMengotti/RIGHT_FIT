@@ -35,8 +35,21 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         int t_pantalla_inicio = 1;   //tiempo que está la pantalla de inicio en segundos
         int size_cabeza = 105;       //Tamaño cabeza avatar 105
         int rise_cabeza = 60;       //Cuanto se levanta la cabeza 60
+        int size_flecha = 70;
+        int desp_flecha = 40;
+
+
+
+        int correctitud_der_x;  //determina correctitud en su ej. der        Biceps:  1-> correcto; 0-> junto ; 2-> separado ;
+        int correctitud_izq_x;  //determina correctitud en su ej. izq
+
+        bool correct_balan_der;  //determinna correctitud de balanceo; tue=ok;
+        bool correct_balan_izq;
 
         private BitmapImage avatarCabeza;
+        private BitmapImage avatarCorrectCodoDer;
+        private BitmapImage avatarCorrectCodoIzq;
+
 
 
         //Variable para contar repeticiones:
@@ -73,6 +86,8 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         private const double ClipBoundsThickness = 10; 
 
         private const double JointThicknessMano = 15;
+        
+        private const double JointThicknessCodoMalo = 7;
 
         /// <summary>
         /// Brush used to draw skeleton center point
@@ -359,6 +374,8 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             GridSeleccion_Usuario.Visibility = Visibility.Collapsed;
 
             avatarCabeza = new BitmapImage(new Uri("Images/Eye-head.png", UriKind.Relative));
+            avatarCorrectCodoDer = new BitmapImage(new Uri("Images/RedArrow.png", UriKind.Relative));
+            avatarCorrectCodoIzq = new BitmapImage(new Uri("Images/RedArrowIzq.png", UriKind.Relative));
 
             // Create the drawing group we'll use for drawing
             this.drawingGroup = new DrawingGroup();
@@ -479,6 +496,34 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             }
         }
 
+        private bool verificar_balanceo_biceps(float profCodo, float profHombro)
+        {
+
+            return Math.Abs(profCodo - profHombro) <= 0.15f;
+        }
+
+        private int verificar_correctitud_biceps(float distCodo, float distHombro, bool esDerecho)    // 1-> correcto; 0-> junto ; 2-> separado ; -1 -> balanceo
+        {
+            int correctitud = 1;
+
+            float diferencia = distCodo - distHombro;
+
+            if (esDerecho)
+            {
+                //der:
+                if (diferencia > 0.15f) correctitud = 2; // Separado
+                if (diferencia < -0.10f) correctitud = 0; // Junto (dejamos un poco de margen para rozar el cuerpo)
+            }
+            else
+            {
+                //izq
+                if (diferencia < -0.15f) correctitud= 2; // Separado
+                if (diferencia > 0.10f) correctitud = 0; // Junto
+            }
+
+            return correctitud; // Correcto
+        }
+
         /// <summary>
         /// Event handler for Kinect sensor's SkeletonFrameReady event
         /// </summary>
@@ -521,6 +566,8 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                             Joint hombroIzq = skel.Joints[JointType.ShoulderLeft];
                             Joint codoIzq = skel.Joints[JointType.ElbowLeft];
 
+                            
+
                             // Solo calculamos si la cámara está viendo el brazo claramente
                             if (manoDer.TrackingState == JointTrackingState.Tracked &&
                                 codoDer.TrackingState == JointTrackingState.Tracked)
@@ -536,13 +583,33 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                 float alturaCodoIzq = codoIzq.Position.Y;
                                 float alturaHombroIzq = hombroIzq.Position.Y;
 
+                                float distCodoDer = codoDer.Position.X;
+                                float distCodoIzq = codoIzq.Position.X;
+                                float distHombroDer = hombroDer.Position.X;
+                                float distHombroIzq = hombroIzq.Position.X;
+
+                                float profCodoDer = codoDer.Position.Z;
+                                float profCodoIzq = codoIzq.Position.Z;
+                                float profHombroDer = hombroDer.Position.Z;
+                                float profHombroIzq = hombroIzq.Position.Z;
+
+
+                                correctitud_der_x = 1;    // 1-> correcto; 0-> junto ; 2-> separado ; -1 -> balanceo
+                                correctitud_izq_x = 1;
+                                correct_balan_der = true;
+                                correct_balan_izq = true;
+
+
+
                                 switch (estado) ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
                                 {
                                     case Estado.Inicio_Biceps:
                                         repeticiones = 1;
-                                        // El usuario ha dicho "preparado". Esperamos a que baje el brazo por completo.
-                                        // Si la mano está al menos 15 cm (0.15f) por debajo del codo:
-                                        if ((alturaManoDer < alturaCaderaDer - 0.15f) && (alturaManoIzq < alturaCaderaIzq - 0.15f))
+                                        correct_balan_der = verificar_balanceo_biceps(profCodoDer, profHombroDer);
+                                        correct_balan_izq = verificar_balanceo_biceps(profCodoIzq, profHombroIzq);
+                                        correctitud_der_x = verificar_correctitud_biceps(distCodoDer, distHombroDer, true);
+                                        correctitud_izq_x = verificar_correctitud_biceps(distCodoIzq, distHombroIzq, false);
+                                        if ((alturaManoDer < alturaCaderaDer - 0.15f) && (alturaManoIzq < alturaCaderaIzq - 0.15f) && (correctitud_der_x==1) && (correctitud_izq_x==1) && correct_balan_der && correct_balan_der)
                                         {
                                             estado = Estado.Biceps_Pose_1; // Brazo abajo, listo para subir
                                             Dispatcher.Invoke(() => {
@@ -558,8 +625,12 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                         break;
 
                                     case Estado.Biceps_Pose_1:
+                                        correct_balan_der = verificar_balanceo_biceps(profCodoDer, profHombroDer);
+                                        correct_balan_izq = verificar_balanceo_biceps(profCodoIzq, profHombroIzq);
+                                        correctitud_der_x = verificar_correctitud_biceps(distCodoDer, distHombroDer, true);
+                                        correctitud_izq_x = verificar_correctitud_biceps(distCodoIzq, distHombroIzq, false);
                                         // El usuario tiene el brazo abajo. Esperamos a que lo suba.
-                                        if ((alturaManoDer > alturaHombroDer - 0.05f) && (alturaManoIzq > alturaHombroIzq - 0.05f))
+                                        if ((alturaManoDer > alturaHombroDer - 0.15f) && (alturaManoIzq > alturaHombroIzq - 0.15f) && (correctitud_der_x == 1) && (correctitud_izq_x == 1) && correct_balan_der && correct_balan_der)                                        
                                         {
                                             estado = Estado.Biceps_Pose_2; // Brazo arriba
 
@@ -576,8 +647,11 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                         break;
 
                                     case Estado.Biceps_Pose_2:
-                                       
-                                        if ((alturaManoDer < alturaCaderaDer - 0.15f) && (alturaManoIzq < alturaCaderaIzq - 0.15f))
+                                        correct_balan_der = verificar_balanceo_biceps(profCodoDer, profHombroDer);
+                                        correct_balan_izq = verificar_balanceo_biceps(profCodoIzq, profHombroIzq);
+                                        correctitud_der_x = verificar_correctitud_biceps(distCodoDer, distHombroDer, true);
+                                        correctitud_izq_x = verificar_correctitud_biceps(distCodoIzq, distHombroIzq, false);
+                                        if ((alturaManoDer < alturaCaderaDer - 0.15f) && (alturaManoIzq < alturaCaderaIzq - 0.15f) && (correctitud_der_x == 1) && (correctitud_izq_x == 1) && correct_balan_der && correct_balan_der)
                                         {
                                             repeticiones++;
                                             estado = Estado.Biceps_Pose_1; 
@@ -624,11 +698,48 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             Joint mano_der = skeleton.Joints[JointType.HandRight];
             Joint mano_izq = skeleton.Joints[JointType.HandLeft];
 
+            Joint codo_der = skeleton.Joints[JointType.ElbowRight];
+            Joint codo_izq = skeleton.Joints[JointType.ElbowLeft];
+
+            //Correctitud: 1-> correcto; 0-> junto ; 2-> separado ; -1 -> balanceo
+
+            // flechas braz der
+            if (codo_der.TrackingState == JointTrackingState.Tracked)
+            {
+                Point pCodoDer = this.SkeletonPointToScreen(codo_der.Position);
+                if (correctitud_der_x == 2) // separado
+                {
+                    Rect rectCodoDer = new Rect(pCodoDer.X - desp_flecha, pCodoDer.Y, size_flecha, size_flecha);
+                    drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectCodoDer);
+                }
+                else if (correctitud_der_x == 0) // junto
+                {
+                    Rect rectCodoDer = new Rect(pCodoDer.X + desp_flecha, pCodoDer.Y, size_flecha, size_flecha);
+                    drawingContext.DrawImage(this.avatarCorrectCodoDer, rectCodoDer);
+                }
+            }
+
+            // flechas braz izq
+            if (codo_izq.TrackingState == JointTrackingState.Tracked)
+            {
+                Point pCodoIzq = this.SkeletonPointToScreen(codo_izq.Position);
+                if (correctitud_izq_x == 2) // separado
+                {
+                    Rect rectCodoIzq = new Rect(pCodoIzq.X + desp_flecha, pCodoIzq.Y, size_flecha, size_flecha);
+                    drawingContext.DrawImage(this.avatarCorrectCodoDer, rectCodoIzq);
+                }
+                else if (correctitud_izq_x == 0) // junto
+                {
+                    Rect rectCodoIzq = new Rect(pCodoIzq.X - desp_flecha, pCodoIzq.Y, size_flecha, size_flecha);
+                    drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectCodoIzq);
+                }
+            }
+
             if (cabeza.TrackingState == JointTrackingState.Tracked)
             {
                 Point pCabeza = this.SkeletonPointToScreen(cabeza.Position);
 
-                // Rect(X, Y, Ancho, Alto). Restamos la mitad del ancho/alto a X e Y para que el centro de la imagen coincida con la articulación.
+                // Rect(X, Y, Ancho, Alto), desplazamiento imagen
                 Rect rectCabeza = new Rect(pCabeza.X - rise_cabeza, pCabeza.Y - rise_cabeza, size_cabeza, size_cabeza);
                 drawingContext.DrawImage(this.avatarCabeza, rectCabeza);
             }
@@ -673,7 +784,19 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                         grosorActual = JointThicknessMano;
                         drawBrush = Brushes.Black;
                     }
+                    // si escanea codo con error de algun tipo
+                    else if (((joint.JointType == JointType.ElbowRight) && ((!correct_balan_der) || (correctitud_der_x != 1))) || ((joint.JointType == JointType.ElbowLeft) && ((!correct_balan_izq) || (correctitud_izq_x != 1))))
+                    {
+                        drawBrush = Brushes.Red;
+
+                        if ((joint.JointType == JointType.ElbowRight) && (!correct_balan_der) || ((joint.JointType == JointType.ElbowLeft) && (!correct_balan_izq)))
+                        {
+                            grosorActual = JointThicknessCodoMalo;
+                        }
+
+                    }
                 }
+
                 else if (joint.TrackingState == JointTrackingState.Inferred)
                 {
                     drawBrush = this.inferredJointBrush;
@@ -684,6 +807,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                     drawingContext.DrawEllipse(drawBrush, null, this.SkeletonPointToScreen(joint.Position), grosorActual, grosorActual);
                 }
             }
+             
         }
 
         private Point SkeletonPointToScreen(SkeletonPoint skelpoint)
