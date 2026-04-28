@@ -920,12 +920,12 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                 usuario = 1;
                                 estado = Estado.Confirm_Usuario;
 
-                               
+
                                 Dispatcher.Invoke(() => {
                                     GridConfirmar_Usuario.Visibility = Visibility.Visible;
                                     Usuario_confirm1.Visibility = Visibility.Visible;
-                                    
-//                                    GridSeleccion_Usuario.Visibility = Visibility.Collapsed;
+
+                                    //                                    GridSeleccion_Usuario.Visibility = Visibility.Collapsed;
                                 });
                                 break;
 
@@ -935,7 +935,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                 Dispatcher.Invoke(() => {
                                     GridConfirmar_Usuario.Visibility = Visibility.Visible;
                                     Usuario_confirm2.Visibility = Visibility.Visible;
-//                                    GridSeleccion_Usuario.Visibility = Visibility.Collapsed;
+                                    //                                    GridSeleccion_Usuario.Visibility = Visibility.Collapsed;
                                 });
                                 break;
 
@@ -945,7 +945,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                 Dispatcher.Invoke(() => {
                                     GridConfirmar_Usuario.Visibility = Visibility.Visible;
                                     Usuario_confirm3.Visibility = Visibility.Visible;
-//                                    GridSeleccion_Usuario.Visibility = Visibility.Collapsed;
+                                    //                                    GridSeleccion_Usuario.Visibility = Visibility.Collapsed;
                                 });
                                 break;
                         }
@@ -1042,7 +1042,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
                     case Estado.Inicio_Biceps:          //inicio biceps
                         Dispatcher.Invoke(() => {
-                            
+
                             GridCronometro.Visibility = Visibility.Visible;
 
                             Biceps_start_pose.Visibility = Visibility.Visible;
@@ -1058,11 +1058,11 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                         break;
 
                     case Estado.Biceps_Pose_1:          //pose 1 biceps
-                        if(palabraDetectada == "listo")
+                        if (palabraDetectada == "listo")
                         {
                             estado = Estado.Biceps_Fin;
                             GridBicepsPose1.Visibility = Visibility.Collapsed;
-                           // GridBicepsPose2.Visibility= Visibility.Collapsed;
+                            // GridBicepsPose2.Visibility= Visibility.Collapsed;
                         }
                         break;
 
@@ -1092,6 +1092,12 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                         break;
 
                     case Estado.Biceps_Fin:             //fin biceps
+                        GridFinBiceps.Visibility = Visibility.Visible;
+                        if (ejercicio_actual == Ejercicio.biceps)
+                        { txt_ej_actual.Text = "Biceps"; }
+                        
+
+
                         if (palabraDetectada == "fin")
                         {
                             estado = Estado.Fin_Entreno;
