@@ -36,7 +36,8 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         int size_cabeza = 105;       //Tamaño cabeza avatar 105
         int rise_cabeza = 60;       //Cuanto se levanta la cabeza 60
         int size_flecha = 70;
-        int desp_flecha = 40;
+        int rise_flecha = 30;
+        int desp_flecha = 50;
 
 
 
@@ -709,12 +710,12 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                 Point pCodoDer = this.SkeletonPointToScreen(codo_der.Position);
                 if (correctitud_der_x == 2) // separado
                 {
-                    Rect rectCodoDer = new Rect(pCodoDer.X - desp_flecha, pCodoDer.Y, size_flecha, size_flecha);
+                    Rect rectCodoDer = new Rect(pCodoDer.X - desp_flecha - 10, pCodoDer.Y - rise_flecha, size_flecha, size_flecha);
                     drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectCodoDer);
                 }
                 else if (correctitud_der_x == 0) // junto
                 {
-                    Rect rectCodoDer = new Rect(pCodoDer.X + desp_flecha, pCodoDer.Y, size_flecha, size_flecha);
+                    Rect rectCodoDer = new Rect(pCodoDer.X - desp_flecha + 40, pCodoDer.Y - rise_flecha, size_flecha, size_flecha);
                     drawingContext.DrawImage(this.avatarCorrectCodoDer, rectCodoDer);
                 }
             }
@@ -725,12 +726,12 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                 Point pCodoIzq = this.SkeletonPointToScreen(codo_izq.Position);
                 if (correctitud_izq_x == 2) // separado
                 {
-                    Rect rectCodoIzq = new Rect(pCodoIzq.X + desp_flecha, pCodoIzq.Y, size_flecha, size_flecha);
+                    Rect rectCodoIzq = new Rect(pCodoIzq.X - desp_flecha + 40, pCodoIzq.Y - rise_flecha, size_flecha, size_flecha);
                     drawingContext.DrawImage(this.avatarCorrectCodoDer, rectCodoIzq);
                 }
                 else if (correctitud_izq_x == 0) // junto
                 {
-                    Rect rectCodoIzq = new Rect(pCodoIzq.X - desp_flecha, pCodoIzq.Y, size_flecha, size_flecha);
+                    Rect rectCodoIzq = new Rect(pCodoIzq.X - desp_flecha -10, pCodoIzq.Y - rise_flecha, size_flecha, size_flecha);
                     drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectCodoIzq);
                 }
             }
@@ -784,7 +785,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                         grosorActual = JointThicknessMano;
                         drawBrush = Brushes.Black;
                     }
-                    // si escanea codo con error de algun tipo
+                    // si error
                     else if (((joint.JointType == JointType.ElbowRight) && ((!correct_balan_der) || (correctitud_der_x != 1))) || ((joint.JointType == JointType.ElbowLeft) && ((!correct_balan_izq) || (correctitud_izq_x != 1))))
                     {
                         drawBrush = Brushes.Red;
@@ -812,7 +813,6 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
         private Point SkeletonPointToScreen(SkeletonPoint skelpoint)
         {
-            // ESCUDO: Si el sensor es nulo (porque estamos cerrando la app), salimos sin hacer nada.
             if (this.sensor == null)
             {
                 return new Point(0, 0);
