@@ -1034,112 +1034,104 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
                     case Estado.Select_Peso_biceps:            //Seleccion de Peso
                         Peso_actual = ConvertirPalabraAPeso(palabraDetectada);
-                        GridSeleccionPeso.Visibility = Visibility.Collapsed;
                         estado = Estado.Inicio_Biceps;
+
+                        Dispatcher.Invoke(() => {
+                            GridSeleccionPeso.Visibility = Visibility.Collapsed;
+                        });
 
 
                         break;
 
                     case Estado.Inicio_Biceps:          //inicio biceps
-                        Dispatcher.Invoke(() => {
-
-                            GridCronometro.Visibility = Visibility.Visible;
-
-                            Biceps_start_pose.Visibility = Visibility.Visible;
-                            Bicep_start_pose2.Visibility = Visibility.Visible;
-                            Biceps_final_pose.Visibility = Visibility.Collapsed;
-                            Biceps_final_pose2.Visibility = Visibility.Collapsed;
-                        });
-
-                        cronometroInterno.Restart();
-                        timerUI.Start();
-
-                        estado = Estado.Biceps_Pose_1;
-                        break;
-
-                    case Estado.Biceps_Pose_1:          //pose 1 biceps
-                        if (palabraDetectada == "listo")
+                                                        // Añadimos este if para que solo arranque si dice "preparado"
+                        if (palabraDetectada == "preparado")
                         {
-                            estado = Estado.Biceps_Fin;
-                            GridBicepsPose1.Visibility = Visibility.Collapsed;
-                            // GridBicepsPose2.Visibility= Visibility.Collapsed;
+                            estado = Estado.Biceps_Pose_1;
+                            repeticiones = 0; // Reiniciamos repeticiones para la nueva serie
+
+                            Dispatcher.Invoke(() => {
+                                GridCronometro.Visibility = Visibility.Visible;
+                                GridBicepsPose1.Visibility = Visibility.Visible; // Nos aseguramos de que el grid principal de entreno esté visible
+
+                                Biceps_start_pose.Visibility = Visibility.Visible;
+                                Bicep_start_pose2.Visibility = Visibility.Visible;
+                                Biceps_final_pose.Visibility = Visibility.Collapsed;
+                                Biceps_final_pose2.Visibility = Visibility.Collapsed;
+
+                                //txtRepeticionesA.Text = "0"; // Reseteamos textos
+                            });
+
+                            cronometroInterno.Restart();
+                            timerUI.Start();
                         }
                         break;
 
-                    case Estado.Biceps_Pose_2:          //pose 2 biceps
-                        if (palabraDetectada == "listo")
+                    case Estado.Biceps_Pose_1:
+
+                    case Estado.Biceps_Pose_2:
+                        if (palabraDetectada == "listo" || palabraDetectada == "fin")
                         {
                             estado = Estado.Biceps_Fin;
-                            if (palabraDetectada == "listo" || palabraDetectada == "fin")
-                            {
-                                // paramos reloj
-                                cronometroInterno.Stop();
-                                timerUI.Stop();
+                            cronometroInterno.Stop();
+                            timerUI.Stop();
 
-                                // GUARDAMOS EL TIEMPO EN NUESTRA LISTA
-                                TimeSpan tiempoFinal = cronometroInterno.Elapsed;
-                                tiemposGuardados.Add(tiempoFinal);
+                            //Fichero
+                            TimeSpan tiempoFinalBiceps = cronometroInterno.Elapsed;
+                            tiemposGuardados.Add(tiempoFinalBiceps);
 
-                                estado = Estado.Fin_Entreno;
+                            string fecha = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
+                            string tiempoFormateado = tiempoFinalBiceps.ToString(@"mm\:ss\.ff");
+                            string lineaGuardar = $"{fecha};{ejercicio_actual};{Peso_actual}kg;{repeticiones} reps;{tiempoFormateado}\n";
 
-                                // Opcional: Ocultamos el cronómetro de la pantalla
-                                Dispatcher.Invoke(() => {
-                                    GridCronometro.Visibility = Visibility.Collapsed;
-                                });
-                            }
-                            break;
+                            if (usuario == 1) File.AppendAllText("usuario1.txt", lineaGuardar);
+                            else if (usuario == 2) File.AppendAllText("usuario2.txt", lineaGuardar);
+                            else if (usuario == 3) File.AppendAllText("usuario3.txt", lineaGuardar);
+
+                            //interfaz
+                            Dispatcher.Invoke(() => {
+                                GridBicepsPose1.Visibility = Visibility.Collapsed;
+                                //GridBicepsPose2.Visibility = Visibility.Collapsed;
+                                GridCronometro.Visibility = Visibility.Collapsed;
+
+                                GridFinBiceps.Visibility = Visibility.Visible;
+
+                                
+                                if (ejercicio_actual == Ejercicio.biceps)
+                                {
+                                    txt_ej_actual.Text = "Bíceps";
+                                }
+                                txtPesoB1.Text = Peso_actual.ToString() + " kg";
+                            });
                         }
                         break;
 
                     case Estado.Biceps_Fin:             //fin biceps
-                        GridFinBiceps.Visibility = Visibility.Visible;
-                        cronometroInterno.Stop();
-                        timerUI.Stop();
-
-                        //ficheros
-                        TimeSpan tiempoFinalBiceps = cronometroInterno.Elapsed;
-                        tiemposGuardados.Add(tiempoFinalBiceps);
-
-
-                        string fecha = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
-                        string tiempoFormateado = tiempoFinalBiceps.ToString(@"mm\:ss\.ff");
-
-                        string lineaGuardar = $"{fecha};{ejercicio_actual};{Peso_actual}kg;{repeticiones} reps;{tiempoFormateado}\n";
-
-                        if(usuario == 1)
-                        {
-                            File.AppendAllText("usuario1.txt", lineaGuardar);
-                        }
-                        else if (usuario == 2)
-                        {
-                            File.AppendAllText("usuario2.txt", lineaGuardar);
-                        }
-                        else if (usuario == 3)
-                        {
-                            File.AppendAllText("usuario3.txt", lineaGuardar);
-                        }
-
-
-                        //estados
-                        if (ejercicio_actual == Ejercicio.biceps)
-                        {
-                            txt_ej_actual.Text = "Biceps";
-                        }
                         if (palabraDetectada == "fin")
                         {
                             estado = Estado.Fin_Entreno;
+                            Dispatcher.Invoke(() => { GridFinBiceps.Visibility = Visibility.Collapsed; });
                         }
-                        if (palabraDetectada == "ejercicio")
+                        else if (palabraDetectada == "ejercicio")
                         {
                             estado = Estado.Select_Ej;
+                            Dispatcher.Invoke(() => {
+                                GridFinBiceps.Visibility = Visibility.Collapsed;
+                                GridSeleccionEj.Visibility = Visibility.Visible;
+                            });
                         }
-                        if (palabraDetectada == "preparado")
+                        else if (palabraDetectada == "preparado")
                         {
                             estado = Estado.Inicio_Biceps;
+                            Dispatcher.Invoke(() => { GridFinBiceps.Visibility = Visibility.Collapsed; });
                         }
-                        if (palabraDetectada == "peso")
+                        else if (palabraDetectada == "peso")
                         {
                             estado = Estado.Select_Peso_biceps;
+                            Dispatcher.Invoke(() => {
+                                GridFinBiceps.Visibility = Visibility.Collapsed;
+                                GridSeleccionPeso.Visibility = Visibility.Visible;
+                            });
                         }
                         break;
 

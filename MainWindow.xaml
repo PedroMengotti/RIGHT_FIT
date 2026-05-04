@@ -113,7 +113,7 @@
                 </TextBlock.Effect><Run Language="es-es" Text="Peso:"/></TextBlock>
             <TextBlock x:Name="txtRepeticionesB_Copiar" Text="0" FontSize="25" Foreground="LimeGreen" Margin="665,44,27,470"/>
             <TextBlock x:Name="txtPesoB" Text="0" FontSize="25" Foreground="LimeGreen" Margin="665,87,27,427"/>
-            <Image x:Name="Biceps_final_pose" Margin="260,45,260,10" Source="/Images/Biceps_pose2.png" Opacity="0.3" Stretch="Fill" av:IsHidden="True"/>
+            <Image x:Name="Biceps_final_pose" Margin="260,45,260,10" Source="/Images/Biceps_pose2.png" Opacity="0.3" Stretch="Fill"/>
             <Image x:Name="Biceps_final_pose2" Margin="610,437,110,10" Source="/Images/Biceps_pose_1.png" Opacity="0.3" Stretch="Fill"/>
         </Grid>
 
