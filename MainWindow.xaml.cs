@@ -21,6 +21,9 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
     using System.Windows.Media;
     using System.Windows.Media.Imaging;
 
+    using LiveCharts;
+    using LiveCharts.Wpf; //para graficas
+
     using System.Windows.Threading;
     using System.Diagnostics;
 
@@ -236,6 +239,87 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             }
         }
 
+
+        private void CargarGraficoProgreso()
+        {
+            
+            string rutaArchivo = $"usuario{usuario}.txt";
+
+            // Vars para guardar los datos que leemos
+            ChartValues<double> pesosLevantados = new ChartValues<double>();
+            List<string> fechas = new List<string>();
+
+            if (File.Exists(rutaArchivo))
+            {
+                string[] lineasHistorial = File.ReadAllLines(rutaArchivo);
+
+                foreach (string linea in lineasHistorial)
+                {
+                    // "04/05/2026 18:30;biceps;20kg;12 reps;01:45.30"
+                    string[] datos = linea.Split(';');
+
+                    if (datos.Length >= 5 && datos[1] == "biceps") 
+                    {
+                        string pesoString = datos[2].Replace("kg", "");
+
+                        if (double.TryParse(pesoString, out double pesoLimpio))
+                        {
+                            pesosLevantados.Add(pesoLimpio);
+                            fechas.Add(datos[0].Substring(0, 10)); 
+                        }
+                    }
+                }
+            }
+
+
+            Dispatcher.Invoke(() => {
+
+                SeriesCollection misSeries = new SeriesCollection
+        {
+            new LineSeries
+            {
+                Title = "Evolución Peso",
+                Values = pesosLevantados,
+                PointGeometrySize = 15, 
+                Stroke = Brushes.LimeGreen, 
+                Fill = new SolidColorBrush(Color.FromArgb(50, 50, 205, 50)) 
+            }
+        };
+
+                
+                GraficoProgreso.Series = misSeries;
+                GraficoProgreso.AxisX[0].Labels = fechas.ToArray(); 
+            });
+        }
+
+        //mostrar progreso para verProgreso
+        private void VerProgresoHstorial(int user)
+        {
+            string rutaArchivo;
+            if (user == 1) rutaArchivo = "usuario1.txt";
+            else if (user == 2) rutaArchivo = "usuario2.txt";
+            else rutaArchivo = "usuario3.txt";   
+
+
+            //existe?
+            if (File.Exists(rutaArchivo))
+            {
+                string[] lineasHistorial = File.ReadAllLines(rutaArchivo);
+
+                for (int i = lineasHistorial.Length - 1; i >= 0; i--)
+                {
+                    string linea = lineasHistorial[i];
+                    string[] datos = linea.Split(';');
+                    // datos[0] = Fecha, datos[1] = Ejercicio, datos[2] = Peso, etc.
+
+                    // txtHistorial.Text += $"• {datos[0]} - {datos[1]}: {datos[3]} con {datos[2]} en {datos[4]}\n";
+                }
+            }
+            else
+            {
+                // txtHistorial.Text = "Aún no hay entrenamientos registrados.";
+            }
+        }
 
         /// <summary>
         /// Gets the metadata for the speech recognizer (acoustic model) most suitable to
@@ -882,7 +966,6 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                 this.speechEngine.RecognizeAsyncStop();
             }
         }
-
         /// <summary>
         /// Remove any highlighting from recognition instructions.
         /// </summary>
@@ -1003,15 +1086,17 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                 timerUI.Start();
 
                                 break;
-                            case "ver progreso":                        //Falta añadir en un futuro el analisis del progreso
+                            case "ver progreso":                        
                                 estado = Estado.Ver_Progress;
                                 GridVerProgreso.Visibility = Visibility.Visible;
                                 GridMenuAccion.Visibility = Visibility.Collapsed;
+                                CargarGraficoProgreso();
                                 break;
                             default:
                                 break;
                         }
                         break;
+
 
                     case Estado.Select_Ej:              //Seleccion de Ejercicio
                         switch (palabraDetectada)

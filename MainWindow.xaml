@@ -3,6 +3,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:av="http://schemas.microsoft.com/expression/blend/2008" 
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        
+        xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+    
         mc:Ignorable="av" x:Class="Microsoft.Samples.Kinect.SpeechBasics.MainWindow"
         Title="Kinect Biceps Tracker" Height="600" Width="800"
         Loaded="WindowLoaded" Closing="WindowClosing"
@@ -54,7 +57,7 @@
     <Grid>
 
 
-        <Grid x:Name="GridFinBiceps" Visibility="Visible">
+        <Grid x:Name="GridFinBiceps" Visibility="Visible" av:IsHidden="True">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                     <GradientStop Color="#52318f" Offset="0.0"/>
@@ -148,7 +151,7 @@
             <TextBlock FontSize="30" Foreground="#cccccc" TextAlignment="Center" Margin="10,224,-10,199"><Run Language="es-es" Text="Entrenamiento en curso!"/><LineBreak/><Run Language="es-es" Text="Diga que ejercicio toca ahora."/></TextBlock>
         </Grid>
 
-        <Grid x:Name="GridVerProgreso" Visibility="Visible" av:IsHidden="True">
+        <Grid x:Name="GridVerProgreso" Visibility="Visible">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                     <GradientStop Color="#52318f" Offset="0.0"/>
@@ -163,7 +166,17 @@
             </TextBlock>
 
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            <TextBlock FontSize="20" Foreground="#cccccc" TextAlignment="Center" Margin="0,198,0,297"><Run Language="es-es" Text="PROGRESO::"/></TextBlock>
+            <TextBlock FontSize="20" Foreground="#cccccc" TextAlignment="Center" Margin="0,78,568,417" Text="PROGRESO:"/>
+
+            <lvc:CartesianChart x:Name="GraficoProgreso" Margin="20,160,20,50">
+                <lvc:CartesianChart.AxisY>
+                    <lvc:Axis Title="Peso (Kg)" LabelFormatter="{Binding FormatoPeso}"/>
+                </lvc:CartesianChart.AxisY>
+                <lvc:CartesianChart.AxisX>
+                    <lvc:Axis Title="Entrenamientos" Labels="{Binding FechasEntrenamiento}"/>
+                </lvc:CartesianChart.AxisX>
+            </lvc:CartesianChart>
+
         </Grid>
 
         <Grid x:Name="GridMenuAccion" Visibility="Visible" av:IsHidden="True">
