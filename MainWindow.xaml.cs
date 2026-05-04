@@ -658,7 +658,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                             estado = Estado.Biceps_Pose_1; 
 
                                             Dispatcher.Invoke(() => {
-                                                // DENTRO DEL DISPATCHER:
+                                                // DENTRO DE DISPATCHER:
                                                 txtRepeticionesB_Copiar.Text = repeticiones.ToString();
 
                                                 Biceps_start_pose.Visibility = Visibility.Collapsed;
@@ -1093,11 +1093,38 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
                     case Estado.Biceps_Fin:             //fin biceps
                         GridFinBiceps.Visibility = Visibility.Visible;
+                        cronometroInterno.Stop();
+                        timerUI.Stop();
+
+                        //ficheros
+                        TimeSpan tiempoFinalBiceps = cronometroInterno.Elapsed;
+                        tiemposGuardados.Add(tiempoFinalBiceps);
+
+
+                        string fecha = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
+                        string tiempoFormateado = tiempoFinalBiceps.ToString(@"mm\:ss\.ff");
+
+                        string lineaGuardar = $"{fecha};{ejercicio_actual};{Peso_actual}kg;{repeticiones} reps;{tiempoFormateado}\n";
+
+                        if(usuario == 1)
+                        {
+                            File.AppendAllText("usuario1.txt", lineaGuardar);
+                        }
+                        else if (usuario == 2)
+                        {
+                            File.AppendAllText("usuario2.txt", lineaGuardar);
+                        }
+                        else if (usuario == 3)
+                        {
+                            File.AppendAllText("usuario3.txt", lineaGuardar);
+                        }
+
+
+                        //estados
                         if (ejercicio_actual == Ejercicio.biceps)
-                        { txt_ej_actual.Text = "Biceps"; }
-                        
-
-
+                        {
+                            txt_ej_actual.Text = "Biceps";
+                        }
                         if (palabraDetectada == "fin")
                         {
                             estado = Estado.Fin_Entreno;
