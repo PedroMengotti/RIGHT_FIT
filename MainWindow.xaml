@@ -71,7 +71,6 @@
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Text="Peso"/><Run Language="es-es" Text=" Actual: "/><LineBreak/><Run Language="es-es"/></TextBlock>
             <TextBlock x:Name="txtPesoB1" Text="0" FontSize="25" Foreground="LimeGreen" Margin="152,108,540,406"/>
-            <Image x:Name="Biceps_final_pose1" Margin="260,45,260,10" Source="/Images/Biceps_pose2.png" Opacity="0.3" Stretch="Fill" av:IsHidden="True"/>
             <Image Margin="524,45,39,38" Source="/Images/Right_Fit_Rest.png" Stretch="Fill"/>
             <TextBlock  FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,66,552,445">
                 <TextBlock.Effect>

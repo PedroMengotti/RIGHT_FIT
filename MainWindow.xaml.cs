@@ -1072,6 +1072,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                     case Estado.Biceps_Pose_2:
                         if (palabraDetectada == "listo" || palabraDetectada == "fin")
                         {
+
                             estado = Estado.Biceps_Fin;
                             cronometroInterno.Stop();
                             timerUI.Stop();
@@ -1090,6 +1091,8 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
                             //interfaz
                             Dispatcher.Invoke(() => {
+                                Biceps_final_pose.Visibility = Visibility.Collapsed;
+                                Biceps_start_pose.Visibility = Visibility.Collapsed;
                                 GridBicepsPose1.Visibility = Visibility.Collapsed;
                                 //GridBicepsPose2.Visibility = Visibility.Collapsed;
                                 GridCronometro.Visibility = Visibility.Collapsed;
