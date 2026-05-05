@@ -181,13 +181,17 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             Confirm_Usuario,
             Menu,
             Select_Ej,
-            Select_Peso_biceps,
+            Select_Peso,
             Ver_Progress,
             Inicio_Biceps,
             Biceps_Pose_1,
             Biceps_Pose_2,
             Biceps_Fin,
             Fin_Entreno,
+            Inicio_Sentadilla,
+            Sentadilla_Pose_1,
+            Sentadilla_Pose_2,
+            Fin_Sentadilla,
             None
         }
 
@@ -1101,25 +1105,31 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                     case Estado.Select_Ej:              //Seleccion de Ejercicio
                         switch (palabraDetectada)
                         {
-                            // falta control Grid
                             case "biceps":
                                 GridSeleccionEj.Visibility = Visibility.Collapsed;
                                 ejercicio_actual = Ejercicio.biceps;
-                                estado = Estado.Select_Peso_biceps;
+                                estado = Estado.Select_Peso;
                                 GridSeleccionPeso.Visibility = Visibility.Visible;
                                 break;
-                            //case "sentadilla":
-                            //    ejercicio_actual = Ejercicio.sentadilla;
-                            //    estado = Estado.Select_Peso;
-                            //    break;
+                            case "sentadilla":
+                                GridSeleccionEj.Visibility = Visibility.Collapsed;
+                                ejercicio_actual = Ejercicio.sentadilla;
+                                estado = Estado.Select_Peso;
+                                GridSeleccionPeso.Visibility = Visibility.Visible;  
+                                break;
                             default:
                                 break;
                         }
                         break;
 
-                    case Estado.Select_Peso_biceps:            //Seleccion de Peso
+                    case Estado.Select_Peso:            //Seleccion de Peso
                         Peso_actual = ConvertirPalabraAPeso(palabraDetectada);
-                        estado = Estado.Inicio_Biceps;
+                        if(ejercicio_actual == Ejercicio.biceps)
+                        { estado = Estado.Inicio_Biceps; }
+                        if(ejercicio_actual == Ejercicio.sentadilla)
+                        {
+                            estado = Estado.Inicio_Sentadilla;
+                        }
 
                         Dispatcher.Invoke(() => {
                             GridSeleccionPeso.Visibility = Visibility.Collapsed;
@@ -1127,24 +1137,41 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
 
                         break;
+                    case Estado.Inicio_Sentadilla:     //Inicio sentadilla
+                        if(palabraDetectada == "preparado")
+                        {
+                            estado = Estado.Sentadilla_Pose_1;
+                            repeticiones = 0;
+                            Dispatcher.Invoke(() => {
+                                GridCronometro.Visibility = Visibility.Visible;
+                                GridSentadillaPose1.Visibility = Visibility.Visible;
+                                Sentadilla_start_pose.Visibility = Visibility.Visible;
+                                Sentadilla_start_pose2.Visibility = Visibility.Visible;
+                                Sentadilla_final_pose.Visibility = Visibility.Collapsed;
+                                Sentadilla_final_pose2.Visibility = Visibility.Collapsed;
+                                //txtRepeticionesA.Text = "0";
+                            });
+                            cronometroInterno.Restart();
+                            timerUI.Start();
+                        }
+                        break;
 
                     case Estado.Inicio_Biceps:          //inicio biceps
-                                                        // Añadimos este if para que solo arranque si dice "preparado"
                         if (palabraDetectada == "preparado")
                         {
                             estado = Estado.Biceps_Pose_1;
-                            repeticiones = 0; // Reiniciamos repeticiones para la nueva serie
+                            repeticiones = 0;
 
                             Dispatcher.Invoke(() => {
                                 GridCronometro.Visibility = Visibility.Visible;
-                                GridBicepsPose1.Visibility = Visibility.Visible; // Nos aseguramos de que el grid principal de entreno esté visible
+                                GridBicepsPose1.Visibility = Visibility.Visible;
 
                                 Biceps_start_pose.Visibility = Visibility.Visible;
                                 Bicep_start_pose2.Visibility = Visibility.Visible;
                                 Biceps_final_pose.Visibility = Visibility.Collapsed;
                                 Biceps_final_pose2.Visibility = Visibility.Collapsed;
 
-                                //txtRepeticionesA.Text = "0"; // Reseteamos textos
+                                //txtRepeticionesA.Text = "0";
                             });
 
                             cronometroInterno.Restart();
@@ -1215,7 +1242,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                         }
                         else if (palabraDetectada == "peso")
                         {
-                            estado = Estado.Select_Peso_biceps;
+                            estado = Estado.Select_Peso;
                             Dispatcher.Invoke(() => {
                                 GridFinBiceps.Visibility = Visibility.Collapsed;
                                 GridSeleccionPeso.Visibility = Visibility.Visible;
