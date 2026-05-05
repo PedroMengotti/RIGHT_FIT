@@ -151,7 +151,7 @@
             <TextBlock FontSize="30" Foreground="#cccccc" TextAlignment="Center" Margin="10,224,-10,199"><Run Language="es-es" Text="Entrenamiento en curso!"/><LineBreak/><Run Language="es-es" Text="Diga que ejercicio toca ahora."/></TextBlock>
         </Grid>
 
-        <Grid x:Name="GridVerProgreso" Visibility="Visible">
+        <Grid x:Name="GridVerProgreso" Visibility="Visible" av:IsHidden="True">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                     <GradientStop Color="#52318f" Offset="0.0"/>
@@ -241,13 +241,13 @@
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Grid>
 
-        <Grid x:Name="GridConfirmar_Usuario" Margin="10 0 10 0" av:IsHidden="True">
+        <Grid x:Name="GridConfirmar_Usuario" Margin="10 0 10 0">
             <TextBlock Text="Confirmar Usuario?" FontSize="20" Foreground="#cccccc" TextAlignment="Center" Margin="10,458,-10,36"/>
         </Grid>
 
-        <TextBlock x:Name="Usuario_confirm1" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="-240,292,362,201" av:IsHidden="True"/>
-        <TextBlock x:Name="Usuario_confirm2" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="55,292,67,201" av:IsHidden="True"/>
-        <TextBlock x:Name="Usuario_confirm3" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="356,292,-234,201" av:IsHidden="True"/>
+        <TextBlock x:Name="Usuario_confirm1" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="-240,292,362,201"/>
+        <TextBlock x:Name="Usuario_confirm2" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="55,292,67,201"/>
+        <TextBlock x:Name="Usuario_confirm3" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="356,292,-234,201"/>
 
         <Grid x:Name="GridInicioSplash" Visibility="Visible" av:IsHidden="True">
             <Grid.Background>
