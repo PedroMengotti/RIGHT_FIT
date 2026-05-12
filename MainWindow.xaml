@@ -70,7 +70,7 @@
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Language="es-es" Text="Sentadilla"/></TextBlock>
             <Image x:Name="Sentadilla_start_pose2" Margin="260,10,260,10" Source="/Images/Sentadilla_pose_1.png" Opacity="0.3" Stretch="Fill"/>
-            <Image x:Name="Sentadilla_start_pose1" Margin="610,440,106,10" Source="/Images/Sentadilla_pose_2.png" Opacity="0.3" Stretch="Fill"/>
+            <Image x:Name="Sentadilla_start_pose" Margin="610,440,106,10" Source="/Images/Sentadilla_pose_2.png" Opacity="0.3" Stretch="Fill"/>
             <TextBlock x:Name ="txtPeso1" FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,399,-62,28">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
@@ -85,8 +85,8 @@
                 </TextBlock.Effect><Run Language="es-es" Text="Peso:"/></TextBlock>
             <TextBlock x:Name="txtRepeticionesB_Copiar1" Text="0" FontSize="25" Foreground="LimeGreen" Margin="665,44,27,470"/>
             <TextBlock x:Name="txtPesoB2" Text="0" FontSize="25" Foreground="LimeGreen" Margin="665,87,27,427"/>
-            <Image x:Name="Sentadilla_final_pose1" Margin="260,10,260,10" Source="/Images/Sentadilla_pose_2.png" Opacity="0.3" Stretch="Fill"/>
-            <Image x:Name="Sentadilla_final_pose3" Margin="610,437,110,10" Source="/Images/Sentadilla_pose_1.png" Opacity="0.3" Stretch="Fill"/>
+            <Image x:Name="Sentadilla_final_pose2" Margin="260,10,260,10" Source="/Images/Sentadilla_pose_2.png" Opacity="0.3" Stretch="Fill"/>
+            <Image x:Name="Sentadilla_final_pose" Margin="610,437,110,10" Source="/Images/Sentadilla_pose_1.png" Opacity="0.3" Stretch="Fill"/>
         </Grid>
 
 
