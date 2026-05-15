@@ -45,7 +45,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
 
         int correctitud_der_x;  //determina correctitud en su ej. der        Biceps:  1-> correcto; 0-> junto ; 2-> separado ;
-        int correctitud_izq_x;  //determina correctitud en su ej. izq
+        int correctitud_izq_x;  //determina correctitud en su ej. izq 
 
         bool correct_balan_der;  //determinna correctitud de balanceo; tue=ok;
         bool correct_balan_izq;
@@ -654,8 +654,12 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                             Joint manoIzq = skel.Joints[JointType.HandLeft];
                             Joint hombroIzq = skel.Joints[JointType.ShoulderLeft];
                             Joint codoIzq = skel.Joints[JointType.ElbowLeft];
+                            Joint rodillaDer = skel.Joints[JointType.KneeRight];
+                            Joint rodillaIzq = skel.Joints[JointType.KneeLeft];
+                            Joint tobilloDer = skel.Joints[JointType.AnkleRight];
+                            Joint tobilloIzq = skel.Joints[JointType.AnkleLeft];s
 
-                            
+
 
                             // Solo calculamos si la cámara está viendo el brazo claramente
                             if (manoDer.TrackingState == JointTrackingState.Tracked &&
@@ -682,11 +686,32 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                 float profHombroDer = hombroDer.Position.Z;
                                 float profHombroIzq = hombroIzq.Position.Z;
 
+                                float distCaderaDer = caderaDer.Position.X;
+                                float distCaderaIzq = caderaIzq.Position.X;
+                                float distRodillaDer = rodillaDer.Position.X;
+                                float distRodillaIzq = rodillaIzq.Position.X;
+                                float distTobilloDer = tobilloDer.Position.X;
+                                float distTobilloIzq = tobilloIzq.Position.X;
+
+                                float profRodillaDer = rodillaDer.Position.Z;
+                                float profRodillaIzq = rodillaIzq.Position.Z;
+                                float profCaderaDer = caderaDer.Position.Z;
+                                float profCaderaIzq = caderaIzq.Position.Z;
+
+                                float alturaRodillaDer = rodillaDer.Position.Y;
+                                float alturaRodillaIzq = rodillaIzq.Position.Y;
+                                float alturaTobilloDer = tobilloDer.Position.Y;
+                                float alturaTobilloIzq = tobilloIzq.Position.Y;
+
+
+
+
 
                                 correctitud_der_x = 1;    // 1-> correcto; 0-> junto ; 2-> separado ; -1 -> balanceo
                                 correctitud_izq_x = 1;
                                 correct_balan_der = true;
                                 correct_balan_izq = true;
+
 
 
 
@@ -753,6 +778,20 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                                 Bicep_start_pose2.Visibility = Visibility.Collapsed;
                                                 Biceps_final_pose.Visibility = Visibility.Visible;
                                                 Biceps_final_pose2.Visibility = Visibility.Visible;
+                                            });
+                                        }
+                                        break;
+
+                                    case Estado.Inicio_Sentadilla:
+                                        repeticiones=1;
+
+                                        if ((profCaderaDer<=profRodillaDer+0.15f) && (profCaderaIzq<=profRodillaIzq+0.15f) && //si piernas estiradas basicamente
+                                            ((alturaCaderaDer-alturaRodillaDer)>(alturaRodillaDer-alturaTobilloDer)) && ((alturaCaderaIzq-alturaRodillaIzq)>(alturaRodillaIzq-alturaTobilloIzq)))
+                                        { 
+                                            estado = Estado.Sentadilla_Pose_1; // Posición inicial de sentadilla, listo para bajar
+                                            Dispatcher.Invoke(() => {
+                                                Sentadilla_start_pose.Visibility = Visibility.Collapsed;
+                                                Sentadilla_final_pose.Visibility = Visibility.Visible;
                                             });
                                         }
                                         break;
