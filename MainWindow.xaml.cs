@@ -50,6 +50,9 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         bool correct_balan_der;  //determinna correctitud de balanceo; tue=ok;
         bool correct_balan_izq;
 
+        int correct_pies_sent;     //1-> correcto; 0-> pies juntos; 2-> pies separados
+        int correct_profundidad_sent; // 1-> correcto; 2-> adelanta mucho rodillas
+
         private BitmapImage avatarCabeza;
         private BitmapImage avatarCorrectCodoDer;
         private BitmapImage avatarCorrectCodoIzq;
@@ -584,6 +587,27 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                 //this.statusBarText.Text = Properties.Resources.NoSpeechRecognizer;
             }
         }
+        private int verificar_distPiesSentadilla(float distPieDer, float distPieIzq, float distHombroDer, float distHombroIzq)  //1-> correcto; 0-> pies juntos; 2-> pies separados
+        {
+            float margen = 0.15f;
+            int resultado;
+            int disthombros= (int)Math.Abs(distHombroDer - distHombroIzq);
+            int distpies = (int)Math.Abs(distPieDer - distPieIzq);
+            if(distpies < disthombros - margen) resultado = 0; // Pies demasiado juntos
+            else if (distpies > disthombros + margen) resultado = 2; // Pies demasiado separados
+            else resultado = 1; // Pies en posición correcta
+            return resultado; // Devuelve true si la posición es correcta
+        }
+
+        private int verificar_profundidad_pie_sentadilla(float profTobilloDer, float profTobilloIzq, float profRodillaDer, float profRodillaIzq) // 1-> correcto; 0-> no baja suficiente; 2-> baja demasiado
+        {
+           
+            int resultado;
+            float profundidad = (profTobilloDer + profTobilloIzq) / 2 - (profRodillaDer + profRodillaIzq) / 2;
+            if (profundidad < 0.15f) resultado = 1; // rodillas no superan tobillo
+            else resultado = 2; // rodillas adelantan demasiado a pies
+            return resultado;
+        }
 
         private bool verificar_balanceo_biceps(float profCodo, float profHombro)
         {
@@ -657,7 +681,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                             Joint rodillaDer = skel.Joints[JointType.KneeRight];
                             Joint rodillaIzq = skel.Joints[JointType.KneeLeft];
                             Joint tobilloDer = skel.Joints[JointType.AnkleRight];
-                            Joint tobilloIzq = skel.Joints[JointType.AnkleLeft];s
+                            Joint tobilloIzq = skel.Joints[JointType.AnkleLeft];
 
 
 
@@ -697,6 +721,8 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                 float profRodillaIzq = rodillaIzq.Position.Z;
                                 float profCaderaDer = caderaDer.Position.Z;
                                 float profCaderaIzq = caderaIzq.Position.Z;
+                                float profTobilloDer = tobilloDer.Position.Z;
+                                float profTobilloIzq = tobilloIzq.Position.Z;
 
                                 float alturaRodillaDer = rodillaDer.Position.Y;
                                 float alturaRodillaIzq = rodillaIzq.Position.Y;
@@ -723,10 +749,11 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                         correct_balan_izq = verificar_balanceo_biceps(profCodoIzq, profHombroIzq);
                                         correctitud_der_x = verificar_correctitud_biceps(distCodoDer, distHombroDer, true);
                                         correctitud_izq_x = verificar_correctitud_biceps(distCodoIzq, distHombroIzq, false);
-                                        if ((alturaManoDer < alturaCaderaDer - 0.15f) && (alturaManoIzq < alturaCaderaIzq - 0.15f) && (correctitud_der_x==1) && (correctitud_izq_x==1) && correct_balan_der && correct_balan_der)
+                                        if ((alturaManoDer < alturaCaderaDer - 0.15f) && (alturaManoIzq < alturaCaderaIzq - 0.15f) && (correctitud_der_x == 1) && (correctitud_izq_x == 1) && correct_balan_der && correct_balan_der)
                                         {
                                             estado = Estado.Biceps_Pose_1; // Brazo abajo, listo para subir
-                                            Dispatcher.Invoke(() => {
+                                            Dispatcher.Invoke(() =>
+                                            {
                                                 // GridBicepsPose1.Visibility = Visibility.Collapsed;
                                                 // GridBicepsPose2.Visibility = Visibility.Visible;
                                                 Biceps_start_pose.Visibility = Visibility.Collapsed;
@@ -744,11 +771,12 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                         correctitud_der_x = verificar_correctitud_biceps(distCodoDer, distHombroDer, true);
                                         correctitud_izq_x = verificar_correctitud_biceps(distCodoIzq, distHombroIzq, false);
                                         // El usuario tiene el brazo abajo. Esperamos a que lo suba.
-                                        if ((alturaManoDer > alturaHombroDer - 0.15f) && (alturaManoIzq > alturaHombroIzq - 0.15f) && (correctitud_der_x == 1) && (correctitud_izq_x == 1) && correct_balan_der && correct_balan_der)                                        
+                                        if ((alturaManoDer > alturaHombroDer - 0.15f) && (alturaManoIzq > alturaHombroIzq - 0.15f) && (correctitud_der_x == 1) && (correctitud_izq_x == 1) && correct_balan_der && correct_balan_der)
                                         {
                                             estado = Estado.Biceps_Pose_2; // Brazo arriba
 
-                                            Dispatcher.Invoke(() => {
+                                            Dispatcher.Invoke(() =>
+                                            {
                                                 // DENTRO DE DISPATCHER:
                                                 txtPesoB.Text = Peso_actual.ToString();
 
@@ -768,9 +796,10 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                         if ((alturaManoDer < alturaCaderaDer - 0.15f) && (alturaManoIzq < alturaCaderaIzq - 0.15f) && (correctitud_der_x == 1) && (correctitud_izq_x == 1) && correct_balan_der && correct_balan_der)
                                         {
                                             repeticiones++;
-                                            estado = Estado.Biceps_Pose_1; 
+                                            estado = Estado.Biceps_Pose_1;
 
-                                            Dispatcher.Invoke(() => {
+                                            Dispatcher.Invoke(() =>
+                                            {
                                                 // DENTRO DE DISPATCHER:
                                                 txtRepeticionesB_Copiar.Text = repeticiones.ToString();
 
@@ -783,21 +812,54 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                         break;
 
                                     case Estado.Inicio_Sentadilla:
-                                        repeticiones=1;
+                                        repeticiones = 1;
+                                        correct_pies_sent=verificar_distPiesSentadilla(distTobilloDer, distTobilloIzq, distHombroDer, distHombroIzq);  //1-> correcto; 0-> pies juntos; 2-> pies separados
 
-                                        if ((profCaderaDer<=profRodillaDer+0.15f) && (profCaderaIzq<=profRodillaIzq+0.15f) && //si piernas estiradas basicamente
-                                            ((alturaCaderaDer-alturaRodillaDer)>(alturaRodillaDer-alturaTobilloDer)) && ((alturaCaderaIzq-alturaRodillaIzq)>(alturaRodillaIzq-alturaTobilloIzq)))
-                                        { 
-                                            estado = Estado.Sentadilla_Pose_1; // Posición inicial de sentadilla, listo para bajar
-                                            Dispatcher.Invoke(() => {
+
+                                        if ((profCaderaDer <= profRodillaDer + 0.15f) && (profCaderaIzq <= profRodillaIzq + 0.15f) && //si piernas estiradas basicamente y bien separadas
+                                            ((alturaCaderaDer - alturaRodillaDer) > (alturaRodillaDer - alturaTobilloDer)) && ((alturaCaderaIzq - alturaRodillaIzq) > (alturaRodillaIzq - alturaTobilloIzq))&&
+                                            (correct_pies_sent == 1))
+                                        {
+                                            estado = Estado.Sentadilla_Pose_1;
+                                            Dispatcher.Invoke(() =>
+                                            {
                                                 Sentadilla_start_pose.Visibility = Visibility.Collapsed;
                                                 Sentadilla_final_pose.Visibility = Visibility.Visible;
                                             });
                                         }
                                         break;
+                                    case Estado.Sentadilla_Pose_1:
+                                        correct_pies_sent = verificar_distPiesSentadilla(distTobilloDer, distTobilloIzq, distHombroDer, distHombroIzq);  //1-> correcto; 0-> pies juntos; 2-> pies separados
+                                        correct_profundidad_sent = verificar_profundidad_pie_sentadilla(profTobilloDer, profTobilloIzq, profRodillaDer, profRodillaIzq); // 1-> correcto; 2-> se adelanta demasiado
+                                        if ((profCaderaDer >= profRodillaDer - 0.15f) && (profCaderaIzq >= profRodillaIzq - 0.15f) && //si piernas flexionadas
+                                            (alturaCaderaDer <= alturaRodillaDer + 0.15f) && (alturaCaderaIzq <= alturaRodillaIzq + 0.15f))
+                                        {
+                                            estado = Estado.Sentadilla_Pose_2; // Posición baja de sentadilla
+                                            Dispatcher.Invoke(() =>
+                                            {
+                                                Sentadilla_start_pose.Visibility = Visibility.Visible;
+                                                Sentadilla_final_pose.Visibility = Visibility.Collapsed;
+                                            });
+                                        }
+                                        break;
+                                    case Estado.Sentadilla_Pose_2:
+                                        if ((profCaderaDer <= profRodillaDer + 0.15f) && (profCaderaIzq <= profRodillaIzq + 0.15f) && //si piernas estiradas basicamente
+                                            ((alturaCaderaDer - alturaRodillaDer) > (alturaRodillaDer - alturaTobilloDer)) && ((alturaCaderaIzq - alturaRodillaIzq) > (alturaRodillaIzq - alturaTobilloIzq)))
+                                        {
+                                            repeticiones++;
+                                            estado = Estado.Sentadilla_Pose_1; // Posición inicial de sentadilla, listo para bajar
+                                            Dispatcher.Invoke(() =>
+                                            {
+                                                //txtRepeticionesS_Copiar.Text = repeticiones.ToString();
+                                                Sentadilla_start_pose.Visibility = Visibility.Collapsed;
+                                                Sentadilla_final_pose.Visibility = Visibility.Visible;
+                                            });
+
+                                        }
+                                        break;
+
                                 }
-                            
-                        }
+                            }
                     }
                         else if (skel.TrackingState == SkeletonTrackingState.PositionOnly)
                         {
