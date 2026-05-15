@@ -779,7 +779,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                             {
                                                 // DENTRO DE DISPATCHER:
                                                 txtPesoB.Text = Peso_actual.ToString();
-
+                                                
                                                 Biceps_start_pose.Visibility = Visibility.Visible;
                                                 Bicep_start_pose2.Visibility = Visibility.Visible;
                                                 Biceps_final_pose.Visibility = Visibility.Collapsed;
@@ -814,7 +814,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                     case Estado.Inicio_Sentadilla:
                                         repeticiones = 1;
                                         correct_pies_sent=verificar_distPiesSentadilla(distTobilloDer, distTobilloIzq, distHombroDer, distHombroIzq);  //1-> correcto; 0-> pies juntos; 2-> pies separados
-
+                                       
 
                                         if ((profCaderaDer <= profRodillaDer + 0.15f) && (profCaderaIzq <= profRodillaIzq + 0.15f) && //si piernas estiradas basicamente y bien separadas
                                             ((alturaCaderaDer - alturaRodillaDer) > (alturaRodillaDer - alturaTobilloDer)) && ((alturaCaderaIzq - alturaRodillaIzq) > (alturaRodillaIzq - alturaTobilloIzq))&&
@@ -831,9 +831,17 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                     case Estado.Sentadilla_Pose_1:
                                         correct_pies_sent = verificar_distPiesSentadilla(distTobilloDer, distTobilloIzq, distHombroDer, distHombroIzq);  //1-> correcto; 0-> pies juntos; 2-> pies separados
                                         correct_profundidad_sent = verificar_profundidad_pie_sentadilla(profTobilloDer, profTobilloIzq, profRodillaDer, profRodillaIzq); // 1-> correcto; 2-> se adelanta demasiado
-                                        if ((profCaderaDer >= profRodillaDer - 0.15f) && (profCaderaIzq >= profRodillaIzq - 0.15f) && //si piernas flexionadas
+                                        if(correct_profundidad_sent == 2)
+                                        {
+                                            Dispatcher.Invoke(() =>
+                                            {
+                                                txtCorrRod.Visibility = Visibility.Visible;
+                                            });
+                                        }
+                                        else if ((profCaderaDer >= profRodillaDer - 0.15f) && (profCaderaIzq >= profRodillaIzq - 0.15f) && //si piernas flexionadas
                                             (alturaCaderaDer <= alturaRodillaDer + 0.15f) && (alturaCaderaIzq <= alturaRodillaIzq + 0.15f))
                                         {
+                                            txtCorrRod.Visibility = Visibility.Collapsed;
                                             estado = Estado.Sentadilla_Pose_2; // Posición baja de sentadilla
                                             Dispatcher.Invoke(() =>
                                             {
@@ -984,6 +992,12 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                             grosorActual = JointThicknessCodoMalo;
                         }
 
+                    }
+                    else if ((joint.JointType == JointType.KneeRight || joint.JointType == JointType.KneeLeft) && correct_profundidad_sent == 2)
+                    {
+                        // Si rodilla adelantada en sentadilla
+                        drawBrush = Brushes.Red;
+                        grosorActual = JointThicknessCodoMalo; // Aprovechamos el grosor que creaste para los codos
                     }
                 }
 
@@ -1256,6 +1270,39 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                             timerUI.Start();
                         }
                         break;
+                    case Estado.Sentadilla_Pose_1:
+                    case Estado.Sentadilla_Pose_2:
+                        if (palabraDetectada == "listo" || palabraDetectada == "fin")
+                        {
+                            estado = Estado.Fin_Sentadilla;
+                            cronometroInterno.Stop();
+                            timerUI.Stop();
+                            //Fichero
+                            TimeSpan tiempoFinalSentadilla = cronometroInterno.Elapsed;
+                            tiemposGuardados.Add(tiempoFinalSentadilla);
+                            string fecha = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
+                            string tiempoFormateado = tiempoFinalSentadilla.ToString(@"mm\:ss\.ff");
+                            string lineaGuardar = $"{fecha};{ejercicio_actual};{Peso_actual}kg;{repeticiones} reps;{tiempoFormateado}\n";
+                            if (usuario == 1) File.AppendAllText("usuario1.txt", lineaGuardar);
+                            else if (usuario == 2) File.AppendAllText("usuario2.txt", lineaGuardar);
+                            else if (usuario == 3) File.AppendAllText("usuario3.txt", lineaGuardar);
+                            //interfaz
+                            Dispatcher.Invoke(() => {
+                                Sentadilla_final_pose.Visibility = Visibility.Collapsed;
+                                Sentadilla_start_pose.Visibility = Visibility.Collapsed;
+                                GridSentadillaPose1.Visibility = Visibility.Collapsed;
+                                //GridSentadillaPose2.Visibility = Visibility.Collapsed;
+                                GridCronometro.Visibility = Visibility.Collapsed;
+                                GridFinSerie.Visibility = Visibility.Visible;
+                                if (ejercicio_actual == Ejercicio.sentadilla)
+                                {
+                                    txt_ej_actual.Text = "Sentadillas";
+                                }
+                                txtPesoB1.Text = Peso_actual.ToString() + " kg";
+                            });
+                        }
+
+                        break;
 
                     case Estado.Inicio_Biceps:          //inicio biceps
                         if (palabraDetectada == "preparado")
@@ -1310,7 +1357,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                 //GridBicepsPose2.Visibility = Visibility.Collapsed;
                                 GridCronometro.Visibility = Visibility.Collapsed;
 
-                                GridFinBiceps.Visibility = Visibility.Visible;
+                                GridFinSerie.Visibility = Visibility.Visible;
 
                                 
                                 if (ejercicio_actual == Ejercicio.biceps)
@@ -1322,30 +1369,35 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                         }
                         break;
 
-                    case Estado.Biceps_Fin:             //fin biceps
+                    
+                    case Estado.Fin_Sentadilla:
+                    case Estado.Biceps_Fin:
                         if (palabraDetectada == "fin")
                         {
                             estado = Estado.Fin_Entreno;
-                            Dispatcher.Invoke(() => { GridFinBiceps.Visibility = Visibility.Collapsed; });
+                            Dispatcher.Invoke(() => { GridFinSerie.Visibility = Visibility.Collapsed; });
                         }
                         else if (palabraDetectada == "ejercicio")
                         {
                             estado = Estado.Select_Ej;
                             Dispatcher.Invoke(() => {
-                                GridFinBiceps.Visibility = Visibility.Collapsed;
+                                GridFinSerie.Visibility = Visibility.Collapsed;
                                 GridSeleccionEj.Visibility = Visibility.Visible;
                             });
                         }
                         else if (palabraDetectada == "preparado")
                         {
-                            estado = Estado.Inicio_Biceps;
-                            Dispatcher.Invoke(() => { GridFinBiceps.Visibility = Visibility.Collapsed; });
+                          
+                            if (ejercicio_actual == Ejercicio.biceps) estado = Estado.Inicio_Biceps;
+                            else if (ejercicio_actual == Ejercicio.sentadilla) estado = Estado.Inicio_Sentadilla;
+
+                            Dispatcher.Invoke(() => { GridFinSerie.Visibility = Visibility.Collapsed; });
                         }
                         else if (palabraDetectada == "peso")
                         {
                             estado = Estado.Select_Peso;
                             Dispatcher.Invoke(() => {
-                                GridFinBiceps.Visibility = Visibility.Collapsed;
+                                GridFinSerie.Visibility = Visibility.Collapsed;
                                 GridSeleccionPeso.Visibility = Visibility.Visible;
                             });
                         }

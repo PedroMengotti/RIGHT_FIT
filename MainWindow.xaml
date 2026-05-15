@@ -57,7 +57,7 @@
     <Grid>
 
 
-        <Grid x:Name="GridSentadillaPose1" Visibility="Visible" av:IsHidden="True">
+        <Grid x:Name="GridSentadillaPose1" Visibility="Visible">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                     <GradientStop Color="#52318f" Offset="0.0"/>
@@ -87,10 +87,14 @@
             <TextBlock x:Name="txtPesoB2" Text="0" FontSize="25" Foreground="White" Margin="665,87,27,427"/>
             <Image x:Name="Sentadilla_final_pose2" Margin="260,10,260,10" Source="/Images/Sentadilla_pose_2.png" Opacity="0.3" Stretch="Fill"/>
             <Image x:Name="Sentadilla_final_pose" Margin="610,437,110,10" Source="/Images/Sentadilla_pose_1.png" Opacity="0.3" Stretch="Fill"/>
+            <TextBlock x:Name="txtCorrRod" FontSize="30" FontWeight="ExtraBold" Foreground="Red" FontFamily="Segoe UI Light" Margin="10,87,430,327">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect><Run Text="¡¡"/><Run Text="Asegurate de que "/><LineBreak/><Run Text="las"/><Run Language="es-es" Text=" "/><Run Text="rodillas no "/><LineBreak/><Run Text="superen a los "/><LineBreak/><Run Text="pies hacia delante!!"/></TextBlock>
         </Grid>
 
 
-        <Grid x:Name="GridFinBiceps" Visibility="Visible">
+        <Grid x:Name="GridFinSerie" Visibility="Visible" av:IsHidden="True">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                     <GradientStop Color="#52318f" Offset="0.0"/>
