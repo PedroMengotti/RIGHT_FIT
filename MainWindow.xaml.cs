@@ -249,11 +249,11 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
         private void CargarGraficoProgreso()
         {
-            
             string rutaArchivo = $"usuario{usuario}.txt";
 
-            // Vars para guardar los datos que leemos
-            ChartValues<double> pesosLevantados = new ChartValues<double>();
+            // Creamos dos listas separadas, una para cada ejercicio
+            ChartValues<double> pesosBiceps = new ChartValues<double>();
+            ChartValues<double> pesosSentadilla = new ChartValues<double>();
             List<string> fechas = new List<string>();
 
             if (File.Exists(rutaArchivo))
@@ -262,40 +262,68 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
                 foreach (string linea in lineasHistorial)
                 {
-                    // "04/05/2026 18:30;biceps;20kg;12 reps;01:45.30"
                     string[] datos = linea.Split(';');
 
-                    if (datos.Length >= 5 && datos[1] == "biceps") 
+                    if (datos.Length >= 5)
                     {
                         string pesoString = datos[2].Replace("kg", "");
 
                         if (double.TryParse(pesoString, out double pesoLimpio))
                         {
-                            pesosLevantados.Add(pesoLimpio);
-                            fechas.Add(datos[0].Substring(0, 10)); 
+                            // Guardamos la fecha
+                            string fechaCorta = datos[0].Substring(0, 10);
+                            if (!fechas.Contains(fechaCorta))
+                            {
+                                fechas.Add(fechaCorta); // Así evitamos que la misma fecha salga 20 veces abajo
+                            }
+
+                            // Separamos los datos según el ejercicio que ponga en el archivo
+                            if (datos[1] == "biceps")
+                            {
+                                pesosBiceps.Add(pesoLimpio);
+                            }
+                            else if (datos[1] == "sentadilla")
+                            {
+                                pesosSentadilla.Add(pesoLimpio);
+                            }
                         }
                     }
                 }
             }
 
-
+            // Dibujamos el gráfico
             Dispatcher.Invoke(() => {
 
-                SeriesCollection misSeries = new SeriesCollection
-        {
-            new LineSeries
-            {
-                Title = "Evolución Peso",
-                Values = pesosLevantados,
-                PointGeometrySize = 15, 
-                Stroke = Brushes.LimeGreen, 
-                Fill = new SolidColorBrush(Color.FromArgb(50, 50, 205, 50)) 
-            }
-        };
+                SeriesCollection misSeries = new SeriesCollection();
 
-                
+                // Solo añadimos la línea de Bíceps si hay datos
+                if (pesosBiceps.Count > 0)
+                {
+                    misSeries.Add(new LineSeries
+                    {
+                        Title = "Bíceps (Kg)",
+                        Values = pesosBiceps,
+                        PointGeometrySize = 15,
+                        Stroke = Brushes.LimeGreen,
+                        Fill = new SolidColorBrush(Color.FromArgb(30, 50, 205, 50))
+                    });
+                }
+
+                // Solo añadimos la línea de Sentadilla si hay datos
+                if (pesosSentadilla.Count > 0)
+                {
+                    misSeries.Add(new LineSeries
+                    {
+                        Title = "Sentadilla (Kg)",
+                        Values = pesosSentadilla,
+                        PointGeometrySize = 15,
+                        Stroke = Brushes.DeepSkyBlue, // Color azul para diferenciarlo
+                        Fill = new SolidColorBrush(Color.FromArgb(30, 0, 191, 255))
+                    });
+                }
+
                 GraficoProgreso.Series = misSeries;
-                GraficoProgreso.AxisX[0].Labels = fechas.ToArray(); 
+                GraficoProgreso.AxisX[0].Labels = fechas.ToArray();
             });
         }
 
@@ -899,37 +927,79 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             Joint codo_der = skeleton.Joints[JointType.ElbowRight];
             Joint codo_izq = skeleton.Joints[JointType.ElbowLeft];
 
+            Joint tobillo_der = skeleton.Joints[JointType.AnkleRight];
+            Joint tobillo_izq = skeleton.Joints[JointType.AnkleLeft];
+
             //Correctitud: 1-> correcto; 0-> junto ; 2-> separado ; -1 -> balanceo
 
             // flechas braz der
-            if (codo_der.TrackingState == JointTrackingState.Tracked)
+            if (ejercicio_actual == Ejercicio.biceps)
             {
-                Point pCodoDer = this.SkeletonPointToScreen(codo_der.Position);
-                if (correctitud_der_x == 2) // separado
+                // flechas brazo der
+                if (codo_der.TrackingState == JointTrackingState.Tracked)
                 {
-                    Rect rectCodoDer = new Rect(pCodoDer.X - desp_flecha - 10, pCodoDer.Y - rise_flecha, size_flecha, size_flecha);
-                    drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectCodoDer);
+                    Point pCodoDer = this.SkeletonPointToScreen(codo_der.Position);
+                    if (correctitud_der_x == 2) // separado
+                    {
+                        Rect rectCodoDer = new Rect(pCodoDer.X - desp_flecha - 10, pCodoDer.Y - rise_flecha, size_flecha, size_flecha);
+                        drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectCodoDer); // Apunta adentro
+                    }
+                    else if (correctitud_der_x == 0) // junto
+                    {
+                        Rect rectCodoDer = new Rect(pCodoDer.X + desp_flecha + 40, pCodoDer.Y - rise_flecha, size_flecha, size_flecha);
+                        drawingContext.DrawImage(this.avatarCorrectCodoDer, rectCodoDer); // Apunta afuera
+                    }
                 }
-                else if (correctitud_der_x == 0) // junto
+
+                // flechas brazo izq
+                if (codo_izq.TrackingState == JointTrackingState.Tracked)
                 {
-                    Rect rectCodoDer = new Rect(pCodoDer.X - desp_flecha + 40, pCodoDer.Y - rise_flecha, size_flecha, size_flecha);
-                    drawingContext.DrawImage(this.avatarCorrectCodoDer, rectCodoDer);
+                    Point pCodoIzq = this.SkeletonPointToScreen(codo_izq.Position);
+                    if (correctitud_izq_x == 2) // separado
+                    {
+                        Rect rectCodoIzq = new Rect(pCodoIzq.X + desp_flecha + 40, pCodoIzq.Y - rise_flecha, size_flecha, size_flecha);
+                        drawingContext.DrawImage(this.avatarCorrectCodoDer, rectCodoIzq); // Apunta adentro
+                    }
+                    else if (correctitud_izq_x == 0) // junto
+                    {
+                        Rect rectCodoIzq = new Rect(pCodoIzq.X - desp_flecha - 10, pCodoIzq.Y - rise_flecha, size_flecha, size_flecha);
+                        drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectCodoIzq); // Apunta afuera
+                    }
                 }
             }
 
-            // flechas braz izq
-            if (codo_izq.TrackingState == JointTrackingState.Tracked)
+            // 2. FLECHAS PARA LOS PIES (SENTADILLA)
+            else if (ejercicio_actual == Ejercicio.sentadilla)
             {
-                Point pCodoIzq = this.SkeletonPointToScreen(codo_izq.Position);
-                if (correctitud_izq_x == 2) // separado
+                if (correct_pies_sent == 0) //pies juntos -> Flechas hacia fuer
                 {
-                    Rect rectCodoIzq = new Rect(pCodoIzq.X - desp_flecha + 40, pCodoIzq.Y - rise_flecha, size_flecha, size_flecha);
-                    drawingContext.DrawImage(this.avatarCorrectCodoDer, rectCodoIzq);
+                    if (tobillo_der.TrackingState == JointTrackingState.Tracked)
+                    {
+                        Point pTobilloDer = this.SkeletonPointToScreen(tobillo_der.Position);
+                        Rect rectTobilloDer = new Rect(pTobilloDer.X + desp_flecha - 20, pTobilloDer.Y - rise_flecha, size_flecha, size_flecha);
+                        drawingContext.DrawImage(this.avatarCorrectCodoDer, rectTobilloDer);
+                    }
+                    if (tobillo_izq.TrackingState == JointTrackingState.Tracked)
+                    {
+                        Point pTobilloIzq = this.SkeletonPointToScreen(tobillo_izq.Position);
+                        Rect rectTobilloIzq = new Rect(pTobilloIzq.X - desp_flecha - 20, pTobilloIzq.Y - rise_flecha, size_flecha, size_flecha);
+                        drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectTobilloIzq);
+                    }
                 }
-                else if (correctitud_izq_x == 0) // junto
+                else if (correct_pies_sent == 2) //pies sep -> flechas hacia dent
                 {
-                    Rect rectCodoIzq = new Rect(pCodoIzq.X - desp_flecha -10, pCodoIzq.Y - rise_flecha, size_flecha, size_flecha);
-                    drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectCodoIzq);
+                    if (tobillo_der.TrackingState == JointTrackingState.Tracked)
+                    {
+                        Point pTobilloDer = this.SkeletonPointToScreen(tobillo_der.Position);
+                        Rect rectTobilloDer = new Rect(pTobilloDer.X - desp_flecha - 20, pTobilloDer.Y - rise_flecha, size_flecha, size_flecha);
+                        drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectTobilloDer);
+                    }
+                    if (tobillo_izq.TrackingState == JointTrackingState.Tracked)
+                    {
+                        Point pTobilloIzq = this.SkeletonPointToScreen(tobillo_izq.Position);
+                        Rect rectTobilloIzq = new Rect(pTobilloIzq.X + desp_flecha - 20, pTobilloIzq.Y - rise_flecha, size_flecha, size_flecha);
+                        drawingContext.DrawImage(this.avatarCorrectCodoDer, rectTobilloIzq);
+                    }
                 }
             }
 
