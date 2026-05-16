@@ -3,9 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:av="http://schemas.microsoft.com/expression/blend/2008" 
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-        
         xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
-    
         mc:Ignorable="av" x:Class="Microsoft.Samples.Kinect.SpeechBasics.MainWindow"
         Title="Kinect Biceps Tracker" Height="600" Width="800"
         Loaded="WindowLoaded" Closing="WindowClosing"
@@ -19,287 +17,23 @@
             <Setter Property="SnapsToDevicePixels" Value="True"/>
         </Style>
         <Style TargetType="{x:Type CheckBox}" x:Key="SquareCheckBox" >
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type CheckBox}">
-                        <Grid>
-                            <StackPanel Orientation="Horizontal" Background="Transparent">
-                                <Grid x:Name="SquareCheckBoxChecked">
-                                    <Image x:Name="CheckedNormal" Source="Images\CheckedNormal.png" Stretch="None" HorizontalAlignment="Center"/>
-                                    <Image x:Name="CheckedHover" Source="Images\CheckedHover.png" Stretch="None" HorizontalAlignment="Center" Visibility="Collapsed"/>
-                                </Grid>
-                                <Grid x:Name="SquareCheckBoxUnchecked" Visibility="Collapsed">
-                                    <Image x:Name="UncheckedNormal" Source="Images\UncheckedNormal.png" Stretch="None" HorizontalAlignment="Center"/>
-                                    <Image x:Name="UncheckedHover" Source="Images\UncheckedHover.png" Stretch="None" HorizontalAlignment="Center" Visibility="Collapsed"/>
-                                </Grid>
-                                <TextBlock x:Name="SquareCheckBoxText" Text="{TemplateBinding Content}" TextAlignment="Left"  VerticalAlignment="Center" Foreground="{StaticResource KinectPurpleBrush}" FontSize="15"  Margin="9,0,0,0"/>
-                            </StackPanel>
-                        </Grid>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsChecked" Value="false">
-                                <Setter Property="Visibility" Value="Collapsed" TargetName="SquareCheckBoxChecked"/>
-                                <Setter Property="Visibility" Value="Visible" TargetName="SquareCheckBoxUnchecked"/>
-                            </Trigger>
-                            <Trigger Property="IsMouseOver" Value="true">
-                                <Setter Property="Visibility" Value="Collapsed" TargetName="CheckedNormal"/>
-                                <Setter Property="Visibility" Value="Collapsed" TargetName="UncheckedNormal"/>
-                                <Setter Property="Visibility" Value="Visible" TargetName="CheckedHover"/>
-                                <Setter Property="Visibility" Value="Visible" TargetName="UncheckedHover"/>
-                                <Setter Property="Foreground" Value="{StaticResource KinectBlueBrush}" TargetName="SquareCheckBoxText"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
         </Style>
     </Window.Resources>
 
     <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#52318f" Offset="0.0"/>
+                <GradientStop Color="#1e1e1e" Offset="1.0"/>
+            </LinearGradientBrush>
+        </Grid.Background>
 
-
-        <Grid x:Name="GridSentadillaPose1" Visibility="Visible">
-            <Grid.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#52318f" Offset="0.0"/>
-                    <GradientStop Color="#1e1e1e" Offset="1.0"/>
-                </LinearGradientBrush>
-            </Grid.Background>
-
-            <TextBlock FontSize="35" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,4,359,423">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Language="es-es" Text="Sentadilla"/></TextBlock>
-            <Image x:Name="Sentadilla_start_pose2" Margin="260,10,260,10" Source="/Images/Sentadilla_pose_1.png" Opacity="0.3" Stretch="Fill"/>
-            <Image x:Name="Sentadilla_start_pose" Margin="610,440,106,10" Source="/Images/Sentadilla_pose_2.png" Opacity="0.3" Stretch="Fill"/>
-            <TextBlock x:Name ="txtPeso1" FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,399,-62,28">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Language="es-es" Text="Siguiente pose:"/></TextBlock>
-            <TextBlock x:Name="txtRepeticiones1" FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,45,80,459">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run/><Run Language="es-es" Text="Rep:"/><Run/></TextBlock>
-            <TextBlock  FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="596,88,94,423">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Language="es-es" Text="Peso:"/></TextBlock>
-            <TextBlock x:Name="txtRepeticionesB_Copiar1" Text="0" FontSize="25" Foreground="White" Margin="665,44,27,470"/>
-            <TextBlock x:Name="txtPesoB2" Text="0" FontSize="25" Foreground="White" Margin="665,87,27,427"/>
-            <Image x:Name="Sentadilla_final_pose2" Margin="260,10,260,10" Source="/Images/Sentadilla_pose_2.png" Opacity="0.3" Stretch="Fill"/>
-            <Image x:Name="Sentadilla_final_pose" Margin="610,437,110,10" Source="/Images/Sentadilla_pose_1.png" Opacity="0.3" Stretch="Fill"/>
-            <TextBlock x:Name="txtCorrRod" FontSize="30" FontWeight="ExtraBold" Foreground="Red" FontFamily="Segoe UI Light" Margin="10,87,430,327">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Text="¡¡"/><Run Text="Asegurate de que "/><LineBreak/><Run Text="las"/><Run Language="es-es" Text=" "/><Run Text="rodillas no "/><LineBreak/><Run Text="superen a los "/><LineBreak/><Run Text="pies hacia delante!!"/></TextBlock>
-        </Grid>
-
-
-        <Grid x:Name="GridFinSerie" Visibility="Visible" av:IsHidden="True">
-            <Grid.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#52318f" Offset="0.0"/>
-                    <GradientStop Color="#1e1e1e" Offset="1.0"/>
-                </LinearGradientBrush>
-            </Grid.Background>
-
-            <TextBlock FontSize="35" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,4,359,423">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Language="es-es" Text="Descanso"/></TextBlock>
-            <TextBlock  FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,112,684,399">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Text="Peso"/><Run Language="es-es" Text=" Actual: "/><LineBreak/><Run Language="es-es"/></TextBlock>
-            <TextBlock x:Name="txtPesoB1" Text="0" FontSize="25" Foreground="White" Margin="134,112,558,402"/>
-            <Image Margin="524,45,39,38" Source="/Images/Right_Fit_Rest.png" Stretch="Fill"/>
-            <TextBlock  FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,66,552,445">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Language="es-es" Text="Ejercicio Actual: "/></TextBlock>
-            <TextBlock x:Name="txt_ej_actual" FontSize="25" Foreground="White" Margin="152,66,505,448"/>
-            <TextBlock  FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="0,407,359,0">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Text="&quot;Preparado&quot; para hacer otra serie"/><Run Text=","/><LineBreak/><Run Text="&quot;Peso&quot; para cambiar de pes"/><Run Text="o"/><Run Text=","/><LineBreak/><Run Text="&quot;Ejercicio&quot; para cambiar de ejercicio,"/><LineBreak/><Run Text="&quot;Fin"/><Run Text="&quot;"/><Run Text=" para acabar entrenamiento"/><Run Language="es-es" Text="."/></TextBlock>
-        </Grid>
-
-
-        <Grid x:Name="GridBicepsPose1" Visibility="Visible" av:IsHidden="True">
-            <Grid.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#52318f" Offset="0.0"/>
-                    <GradientStop Color="#1e1e1e" Offset="1.0"/>
-                </LinearGradientBrush>
-            </Grid.Background>
-
-            <TextBlock FontSize="35" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,4,359,423">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Language="es-es" Text="Curl de Biceps" /></TextBlock>
-            <Image x:Name="Biceps_start_pose" Margin="260,45,260,10" Source="/Images/Biceps_pose_1.png" Opacity="0.3" Stretch="Fill"/>
-            <Image x:Name="Bicep_start_pose2" Margin="610,440,106,10" Source="/Images/Biceps_pose2.png" Opacity="0.3" Stretch="Fill"/>
-            <TextBlock x:Name ="txtPeso" FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,399,-62,28">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Language="es-es" Text="Siguiente pose:"/></TextBlock>
-            <TextBlock x:Name="txtRepeticiones" FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,45,80,459">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run/><Run Language="es-es" Text="Rep:"/><Run/></TextBlock>
-            <TextBlock  FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,88,80,423">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Language="es-es" Text="Peso:"/></TextBlock>
-            <TextBlock x:Name="txtRepeticionesB_Copiar" Text="0" FontSize="25" Foreground="White" Margin="665,44,27,470"/>
-            <TextBlock x:Name="txtPesoB" Text="0" FontSize="25" Foreground="White" Margin="665,87,27,427"/>
-            <Image x:Name="Biceps_final_pose" Margin="260,45,260,10" Source="/Images/Biceps_pose2.png" Opacity="0.3" Stretch="Fill"/>
-            <Image x:Name="Biceps_final_pose2" Margin="610,437,110,10" Source="/Images/Biceps_pose_1.png" Opacity="0.3" Stretch="Fill"/>
-        </Grid>
-
-        <Grid x:Name="GridSeleccionPeso" Visibility="Visible" av:IsHidden="True">
-            <Grid.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#52318f" Offset="0.0"/>
-                    <GradientStop Color="#1e1e1e" Offset="1.0"/>
-                </LinearGradientBrush>
-            </Grid.Background>
-
-            <TextBlock Text="Right-Fit" FontSize="50" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="314,58,235,369">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect>
-            </TextBlock>
-            <TextBlock FontSize="30" Foreground="#cccccc" TextAlignment="Center" Margin="10,224,-10,199"><Run Text="Entrenamiento en curso!"/><LineBreak/><Run Text="Diga"/><Run Text=" e"/><Run Language="es-es" Text="l"/><Run Text=" peso del"/><Run Text=" ejercicio."/></TextBlock>
-        </Grid>
-
-        <Grid x:Name="GridSeleccionEj" Visibility="Visible" av:IsHidden="True">
-            <Grid.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#52318f" Offset="0.0"/>
-                    <GradientStop Color="#1e1e1e" Offset="1.0"/>
-                </LinearGradientBrush>
-            </Grid.Background>
-
-            <TextBlock Text="Right-Fit" FontSize="50" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="314,58,235,369">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect>
-            </TextBlock>
-            <TextBlock FontSize="30" Foreground="#cccccc" TextAlignment="Center" Margin="10,224,-10,199"><Run Language="es-es" Text="Entrenamiento en curso!"/><LineBreak/><Run Language="es-es" Text="Diga que ejercicio toca ahora."/></TextBlock>
-        </Grid>
-
-        <Grid x:Name="GridVerProgreso" Visibility="Visible" av:IsHidden="True">
-            <Grid.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#52318f" Offset="0.0"/>
-                    <GradientStop Color="#1e1e1e" Offset="1.0"/>
-                </LinearGradientBrush>
-            </Grid.Background>
-
-            <TextBlock Text="Right-Fit" FontSize="50" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="312,10,312,417">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect>
-            </TextBlock>
-
-            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            <TextBlock FontSize="20" Foreground="#cccccc" TextAlignment="Center" Margin="0,78,568,417" Text="PROGRESO:"/>
-
-            <lvc:CartesianChart x:Name="GraficoProgreso" Margin="20,160,20,50">
-                <lvc:CartesianChart.AxisY>
-                    <lvc:Axis Title="Peso (Kg)" LabelFormatter="{Binding FormatoPeso}"/>
-                </lvc:CartesianChart.AxisY>
-                <lvc:CartesianChart.AxisX>
-                    <lvc:Axis Title="Entrenamientos" Labels="{Binding FechasEntrenamiento}"/>
-                </lvc:CartesianChart.AxisX>
-            </lvc:CartesianChart>
-
-        </Grid>
-
-        <Grid x:Name="GridMenuAccion" Visibility="Visible" av:IsHidden="True">
-            <Grid.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#52318f" Offset="0.0"/>
-                    <GradientStop Color="#1e1e1e" Offset="1.0"/>
-                </LinearGradientBrush>
-            </Grid.Background>
-
-            <TextBlock Text="Right-Fit" FontSize="50" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="312,10,312,417">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect>
-            </TextBlock>
-
-            <TextBlock Text="Diga:" FontSize="20" Foreground="#cccccc" TextAlignment="Center" Margin="0,89,0,406"/>
-
-            <TextBlock Text="Ver Progreso         Entrenar" FontSize="50" Foreground="#cccccc" TextAlignment="Center" Margin="-22,203,22,292"/>
-            <TextBlock Text="Diga:" FontSize="20" Foreground="#cccccc" TextAlignment="Center" Margin="0,89,0,406"/>
-        </Grid>
-
-        <Grid x:Name="GridSeleccion_Usuario" Visibility="Visible" av:IsHidden="True">
-            <Grid.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#52318f" Offset="0.0"/>
-                    <GradientStop Color="#1e1e1e" Offset="1.0"/>
-                </LinearGradientBrush>
-            </Grid.Background>
-
+        <Grid x:Name="GridInicioSplash" Visibility="Visible">
             <Image Source="Images\Logo.png" Height="45" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,15,15,0">
                 <Image.Effect>
                     <DropShadowEffect BlurRadius="15" Color="White" Opacity="0.5"/>
                 </Image.Effect>
             </Image>
-
-            <TextBlock Text="Right-Fit" FontSize="90" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="240,38,192,389">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect>
-            </TextBlock>
-
-            <TextBlock Text="Diga su número de Usuario:" FontSize="20" Foreground="#cccccc" TextAlignment="Center" Margin="0,166,0,329"/>
-
-            <TextBlock Text="1" FontSize="90" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Height="128" Margin="80,255,595,201">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect>
-            </TextBlock>
-
-            <TextBlock Text="2" FontSize="90" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Height="128" Margin="373,255,301,201">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect>
-            </TextBlock>
-
-            <TextBlock Text="3" FontSize="90" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Height="128" Margin="672,253,34,203">
-                <TextBlock.Effect>
-                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect>
-            </TextBlock>
-            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"/>
-        </Grid>
-
-        <Grid x:Name="GridConfirmar_Usuario" Margin="10 0 10 0" av:IsHidden="True">
-            <TextBlock Text="Confirmar Usuario?" FontSize="20" Foreground="#cccccc" TextAlignment="Center" Margin="10,458,-10,36"/>
-        </Grid>
-
-        <TextBlock x:Name="Usuario_confirm1" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="-240,292,362,201" av:IsHidden="True"/>
-        <TextBlock x:Name="Usuario_confirm2" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="55,292,67,201" av:IsHidden="True"/>
-        <TextBlock x:Name="Usuario_confirm3" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="356,292,-234,201" av:IsHidden="True"/>
-
-        <Grid x:Name="GridInicioSplash" Visibility="Visible" av:IsHidden="True">
-            <Grid.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#52318f" Offset="0.0"/>
-                    <GradientStop Color="#1e1e1e" Offset="1.0"/>
-                </LinearGradientBrush>
-            </Grid.Background>
-
-            <Image Source="Images\Logo.png" Height="45" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,15,15,0">
-                <Image.Effect>
-                    <DropShadowEffect BlurRadius="15" Color="White" Opacity="0.5"/>
-                </Image.Effect>
-            </Image>
-
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                 <Image Source="Images\Right_Fit_Logo.png" Height="280"/>
                 <TextBlock Text="Right-Fit" FontSize="90" FontWeight="ExtraBold" Foreground="White" TextAlignment="Center" FontFamily="Segoe UI Light">
@@ -311,7 +45,177 @@
             </StackPanel>
         </Grid>
 
-        <Grid x:Name="GridCronometro" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="20,20,0,0" Visibility="Collapsed" av:IsHidden="True">
+        <Grid x:Name="GridSeleccion_Usuario" Visibility="Collapsed">
+            <Image Source="Images\Logo.png" Height="45" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,15,15,0">
+                <Image.Effect>
+                    <DropShadowEffect BlurRadius="15" Color="White" Opacity="0.5"/>
+                </Image.Effect>
+            </Image>
+            <TextBlock Text="Right-Fit" FontSize="90" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="240,38,192,389">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect>
+            </TextBlock>
+            <TextBlock Text="Diga su número de Usuario:" FontSize="20" Foreground="#cccccc" TextAlignment="Center" Margin="0,166,0,329"/>
+            <TextBlock Text="1" FontSize="90" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Height="128" Margin="80,255,595,201">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect>
+            </TextBlock>
+            <TextBlock Text="2" FontSize="90" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Height="128" Margin="373,255,301,201">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect>
+            </TextBlock>
+            <TextBlock Text="3" FontSize="90" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Height="128" Margin="672,253,34,203">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect>
+            </TextBlock>
+        </Grid>
+
+        <Grid x:Name="GridConfirmar_Usuario" Margin="10 0 10 0" Visibility="Collapsed">
+            <TextBlock Text="Confirmar Usuario?" FontSize="20" Foreground="#cccccc" TextAlignment="Center" Margin="10,458,-10,36"/>
+        </Grid>
+        <TextBlock x:Name="Usuario_confirm1" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="-240,292,362,201" Visibility="Collapsed"/>
+        <TextBlock x:Name="Usuario_confirm2" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="55,292,67,201" Visibility="Collapsed"/>
+        <TextBlock x:Name="Usuario_confirm3" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="356,292,-234,201" Visibility="Collapsed"/>
+
+        <Grid x:Name="GridMenuAccion" Visibility="Collapsed">
+            <TextBlock Text="Right-Fit" FontSize="50" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="312,10,312,417">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect>
+            </TextBlock>
+            <TextBlock Text="Diga:" FontSize="20" Foreground="#cccccc" TextAlignment="Center" Margin="0,89,0,406"/>
+            <TextBlock Text="Ver Progreso         Entrenar" FontSize="50" Foreground="#cccccc" TextAlignment="Center" Margin="-22,203,22,292"/>
+        </Grid>
+
+        <Grid x:Name="GridVerProgreso" Visibility="Collapsed">
+            <TextBlock Text="Right-Fit" FontSize="50" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="312,10,312,417">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect>
+            </TextBlock>
+            <TextBlock FontSize="20" Foreground="#cccccc" TextAlignment="Center" Margin="0,78,568,417" Text="PROGRESO:"/>
+            <lvc:CartesianChart x:Name="GraficoProgreso" Margin="20,160,20,50">
+                <lvc:CartesianChart.AxisY>
+                    <lvc:Axis Title="Peso (Kg)" LabelFormatter="{Binding FormatoPeso}"/>
+                </lvc:CartesianChart.AxisY>
+                <lvc:CartesianChart.AxisX>
+                    <lvc:Axis Title="Entrenamientos" Labels="{Binding FechasEntrenamiento}"/>
+                </lvc:CartesianChart.AxisX>
+            </lvc:CartesianChart>
+        </Grid>
+
+        <Grid x:Name="GridSeleccionEj" Visibility="Collapsed">
+            <TextBlock Text="Right-Fit" FontSize="50" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="314,58,235,369">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect>
+            </TextBlock>
+            <TextBlock FontSize="30" Foreground="#cccccc" TextAlignment="Center" Margin="10,224,-10,199"><Run Language="es-es" Text="Entrenamiento en curso!"/><LineBreak/><Run Language="es-es" Text="Diga que ejercicio toca ahora."/></TextBlock>
+        </Grid>
+
+        <Grid x:Name="GridSeleccionPeso" Visibility="Collapsed">
+            <TextBlock Text="Right-Fit" FontSize="50" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="314,58,235,369">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect>
+            </TextBlock>
+            <TextBlock FontSize="30" Foreground="#cccccc" TextAlignment="Center" Margin="10,224,-10,199"><Run Text="Entrenamiento en curso!"/><LineBreak/><Run Text="Diga"/><Run Text=" e"/><Run Language="es-es" Text="l"/><Run Text=" peso del"/><Run Text=" ejercicio."/></TextBlock>
+        </Grid>
+
+        <Grid x:Name="GridBicepsPose1" Visibility="Collapsed">
+            <TextBlock FontSize="35" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,4,359,423">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect><Run Language="es-es" Text="Curl de Biceps" />
+            </TextBlock>
+            <Image x:Name="Biceps_start_pose" Margin="260,45,260,10" Source="/Images/Biceps_pose_1.png" Opacity="0.3" Stretch="Fill"/>
+            <Image x:Name="Bicep_start_pose2" Margin="610,440,106,10" Source="/Images/Biceps_pose2.png" Opacity="0.3" Stretch="Fill"/>
+            <TextBlock x:Name ="txtPeso" FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,399,-62,28">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect><Run Language="es-es" Text="Siguiente pose:"/>
+            </TextBlock>
+            <TextBlock x:Name="txtRepeticiones" FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,45,80,459">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect><Run Language="es-es" Text="Rep:"/>
+            </TextBlock>
+            <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,88,80,423">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect><Run Language="es-es" Text="Peso:"/>
+            </TextBlock>
+            <TextBlock x:Name="txtRepeticionesB_Copiar" Text="0" FontSize="25" Foreground="White" Margin="665,44,27,470"/>
+            <TextBlock x:Name="txtPesoB" Text="0" FontSize="25" Foreground="White" Margin="665,87,27,427"/>
+            <Image x:Name="Biceps_final_pose" Margin="260,45,260,10" Source="/Images/Biceps_pose2.png" Opacity="0.3" Stretch="Fill" Visibility="Collapsed"/>
+            <Image x:Name="Biceps_final_pose2" Margin="610,437,110,10" Source="/Images/Biceps_pose_1.png" Opacity="0.3" Stretch="Fill" Visibility="Collapsed"/>
+        </Grid>
+
+        <Grid x:Name="GridSentadillaPose1" Visibility="Collapsed">
+            <TextBlock FontSize="35" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,4,359,423">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect><Run Language="es-es" Text="Sentadilla"/>
+            </TextBlock>
+            <Image x:Name="Sentadilla_start_pose2" Margin="260,10,260,10" Source="/Images/Sentadilla_pose_1.png" Opacity="0.3" Stretch="Fill"/>
+            <Image x:Name="Sentadilla_start_pose" Margin="610,440,106,10" Source="/Images/Sentadilla_pose_2.png" Opacity="0.3" Stretch="Fill"/>
+            <TextBlock x:Name ="txtPeso1" FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,399,-62,28">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect><Run Language="es-es" Text="Siguiente pose:"/>
+            </TextBlock>
+            <TextBlock x:Name="txtRepeticiones1" FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="610,45,80,459">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect><Run Language="es-es" Text="Rep:"/>
+            </TextBlock>
+            <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="596,88,94,423">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect><Run Language="es-es" Text="Peso:"/>
+            </TextBlock>
+            <TextBlock x:Name="txtRepeticionesB_Copiar1" Text="0" FontSize="25" Foreground="White" Margin="665,44,27,470"/>
+            <TextBlock x:Name="txtPesoB2" Text="0" FontSize="25" Foreground="White" Margin="665,87,27,427"/>
+            <Image x:Name="Sentadilla_final_pose2" Margin="260,10,260,10" Source="/Images/Sentadilla_pose_2.png" Opacity="0.3" Stretch="Fill" Visibility="Collapsed"/>
+            <Image x:Name="Sentadilla_final_pose" Margin="610,437,110,10" Source="/Images/Sentadilla_pose_1.png" Opacity="0.3" Stretch="Fill" Visibility="Collapsed"/>
+            <TextBlock x:Name="txtCorrRod" FontSize="30" FontWeight="ExtraBold" Foreground="Red" FontFamily="Segoe UI Light" Margin="10,87,430,327" Visibility="Collapsed">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect><Run Text="¡¡"/><Run Text="Asegurate de que "/><LineBreak/><Run Text="las"/><Run Language="es-es" Text=" "/><Run Text="rodillas no "/><LineBreak/><Run Text="superen a los "/><LineBreak/><Run Text="pies hacia delante!!"/>
+            </TextBlock>
+        </Grid>
+
+        <Grid x:Name="GridFinSerie" Visibility="Collapsed">
+            <TextBlock FontSize="35" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,4,359,423">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect><Run Language="es-es" Text="Descanso"/>
+            </TextBlock>
+            <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,112,684,399">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect><Run Text="Peso"/><Run Language="es-es" Text=" Actual: "/>
+            </TextBlock>
+            <TextBlock x:Name="txtPesoB1" Text="0" FontSize="25" Foreground="White" Margin="134,112,558,402"/>
+            <Image Margin="524,45,39,38" Source="/Images/Right_Fit_Rest.png" Stretch="Fill"/>
+            <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,66,552,445">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect><Run Language="es-es" Text="Ejercicio Actual: "/>
+            </TextBlock>
+            <TextBlock x:Name="txt_ej_actual" FontSize="25" Foreground="White" Margin="152,66,505,448"/>
+            <TextBlock FontSize="20" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="0,407,359,0">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
+                </TextBlock.Effect><Run Text="&quot;Preparado&quot; para hacer otra serie"/><Run Text=","/><LineBreak/><Run Text="&quot;Peso&quot; para cambiar de pes"/><Run Text="o"/><Run Text=","/><LineBreak/><Run Text="&quot;Ejercicio&quot; para cambiar de ejercicio,"/><LineBreak/><Run Text="&quot;Fin"/><Run Text="&quot;"/><Run Text=" para acabar entrenamiento"/><Run Language="es-es" Text="."/>
+            </TextBlock>
+        </Grid>
+
+        <Grid x:Name="GridCronometro" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="20,20,0,0" Visibility="Collapsed">
             <StackPanel>
                 <TextBlock Text="TIEMPO" Foreground="#cccccc" FontSize="20" FontWeight="Bold"/>
                 <TextBlock x:Name="txtTiempoCronometro" Text="00:00.00" Foreground="White" FontSize="50" FontFamily="Consolas">
@@ -322,19 +226,17 @@
             </StackPanel>
         </Grid>
 
-        <Grid x:Name="layoutGrid" Margin="10 0 10 0" IsHitTestVisible="False" av:IsHidden="True">
+        <Grid x:Name="layoutGrid" Margin="10 0 10 0" IsHitTestVisible="False">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-
             <Viewbox Grid.Row="1" Stretch="Uniform" HorizontalAlignment="Center">
                 <Image x:Name="Image" Width="640" Height="480"/>
             </Viewbox>
         </Grid>
-
 
     </Grid>
 </Window>
