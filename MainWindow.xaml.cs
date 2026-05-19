@@ -465,7 +465,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             // Obtenemos el tiempo exacto que ha pasado
             TimeSpan tiempoTranscurrido = cronometroInterno.Elapsed;
 
-            // Le damos formato: Minutos:Segundos.Centésimas (Ej: 01:25.43)
+            // formato Minutos:Segundos.Centésimas (Ej: 01:25.43)
             txtTiempoCronometro.Text = tiempoTranscurrido.ToString(@"mm\:ss\.ff");
         }
 
@@ -775,7 +775,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                 switch (estado) ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
                                 {
                                     case Estado.Inicio_Biceps:
-                                        repeticiones = 1;
+                                        repeticiones = 0;
                                         correct_balan_der = verificar_balanceo_biceps(profCodoDer, profHombroDer);
                                         correct_balan_izq = verificar_balanceo_biceps(profCodoIzq, profHombroIzq);
                                         correctitud_der_x = verificar_correctitud_biceps(distCodoDer, distHombroDer, true);
