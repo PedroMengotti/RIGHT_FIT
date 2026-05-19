@@ -618,10 +618,10 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         }
         private int verificar_distPiesSentadilla(float distPieDer, float distPieIzq, float distHombroDer, float distHombroIzq)  //1-> correcto; 0-> pies juntos; 2-> pies separados
         {
-            float margen = 0.15f;
+            float margen = 0.06f;
             int resultado;
-            float disthombros= (int)Math.Abs(distHombroDer - distHombroIzq);
-            float distpies = (int)Math.Abs(distPieDer - distPieIzq);
+            float disthombros= Math.Abs(distHombroDer - distHombroIzq);
+            float distpies = Math.Abs(distPieDer - distPieIzq);
             if(distpies < disthombros - margen) resultado = 0; // Pies demasiado juntos
             else if (distpies > disthombros + margen) resultado = 2; // Pies demasiado separados
             else resultado = 1; // Pies en posición correcta
@@ -843,7 +843,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                         break;
 
                                     case Estado.Inicio_Sentadilla:
-                                        repeticiones = 1;
+                                        repeticiones = 0;
                                         correct_pies_sent=verificar_distPiesSentadilla(distTobilloDer, distTobilloIzq, distHombroDer, distHombroIzq);  //1-> correcto; 0-> pies juntos; 2-> pies separados
                                        
 
@@ -856,6 +856,8 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                             {
                                                 Sentadilla_start_pose.Visibility = Visibility.Collapsed;
                                                 Sentadilla_final_pose.Visibility = Visibility.Visible;
+                                                Sentadilla_final_pose2.Visibility = Visibility.Visible;
+                                                Sentadilla_start_pose2.Visibility = Visibility.Collapsed; 
                                             });
                                         }
                                         break;
@@ -871,7 +873,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                             });
                                         }
                                         else if ((profCaderaDer >= profRodillaDer - 0.15f) && (profCaderaIzq >= profRodillaIzq - 0.15f) && //si piernas flexionadas
-                                            (alturaCaderaDer <= alturaRodillaDer + 0.35f) && (alturaCaderaIzq <= alturaRodillaIzq + 0.35f))
+                                            (alturaCaderaDer <= alturaRodillaDer + 0.35f) && (alturaCaderaIzq <= alturaRodillaIzq + 0.35f) && correct_pies_sent == 1)
                                         {
                                             txtCorrRod.Visibility = Visibility.Collapsed;
                                             estado = Estado.Sentadilla_Pose_2; // Posición baja de sentadilla
@@ -879,22 +881,38 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                                             {
                                                 Sentadilla_start_pose.Visibility = Visibility.Visible;
                                                 Sentadilla_final_pose.Visibility = Visibility.Collapsed;
+                                                Sentadilla_final_pose2.Visibility = Visibility.Collapsed;
+                                                Sentadilla_start_pose2.Visibility = Visibility.Visible;
                                             });
                                         }
-                                        break;
+                                            break;
                                     case Estado.Sentadilla_Pose_2:
-                                        if ((profCaderaDer <= profRodillaDer + 0.15f) && (profCaderaIzq <= profRodillaIzq + 0.15f) && //si piernas estiradas basicamente
-                                            ((alturaCaderaDer - alturaRodillaDer) > (alturaRodillaDer - alturaTobilloDer)) && ((alturaCaderaIzq - alturaRodillaIzq) > (alturaRodillaIzq - alturaTobilloIzq)))
+                                        correct_pies_sent = verificar_distPiesSentadilla(distTobilloDer, distTobilloIzq, distHombroDer, distHombroIzq);  //1-> correcto; 0-> pies juntos; 2-> pies separados
+                                        correct_profundidad_sent = verificar_profundidad_pie_sentadilla(profTobilloDer, profTobilloIzq, profRodillaDer, profRodillaIzq); // 1-> correcto; 2-> se adelanta demasiado
+
+                                        if(correct_profundidad_sent == 2)
                                         {
-                                            repeticiones++;
-                                            estado = Estado.Sentadilla_Pose_1; // Posición inicial de sentadilla, listo para bajar
                                             Dispatcher.Invoke(() =>
                                             {
-                                                txtRepeticionesB_Copiar1.Text = repeticiones.ToString();
-                                                Sentadilla_start_pose.Visibility = Visibility.Collapsed;
-                                                Sentadilla_final_pose.Visibility = Visibility.Visible;
+                                                txtCorrRod.Visibility = Visibility.Visible;
                                             });
-
+                                        }
+                                        else { 
+                                            txtCorrRod.Visibility = Visibility.Collapsed;
+                                            if ((profCaderaDer <= profRodillaDer + 0.15f) && (profCaderaIzq <= profRodillaIzq + 0.15f) && //si piernas estiradas basicamente
+                                                ((alturaCaderaDer - alturaRodillaDer) > (alturaRodillaDer - alturaTobilloDer)) && ((alturaCaderaIzq - alturaRodillaIzq) > (alturaRodillaIzq - alturaTobilloIzq)) && (correct_pies_sent == 1))
+                                            {
+                                                repeticiones++;
+                                                estado = Estado.Sentadilla_Pose_1; // Posición inicial de sentadilla, listo para bajar
+                                                Dispatcher.Invoke(() =>
+                                                {
+                                                    txtRepeticionesB_Copiar1.Text = repeticiones.ToString();
+                                                    Sentadilla_start_pose.Visibility = Visibility.Collapsed;
+                                                    Sentadilla_final_pose.Visibility = Visibility.Visible;
+                                                    Sentadilla_final_pose2.Visibility = Visibility.Visible;
+                                                    Sentadilla_start_pose2.Visibility = Visibility.Collapsed;
+                                                });
+                                            }
                                         }
                                         break;
 
@@ -945,7 +963,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                     Point pCodoDer = this.SkeletonPointToScreen(codo_der.Position);
                     if (correctitud_der_x == 2) // separado
                     {
-                        Rect rectCodoDer = new Rect(pCodoDer.X - desp_flecha - 10, pCodoDer.Y - rise_flecha, size_flecha, size_flecha);
+                        Rect rectCodoDer = new Rect(pCodoDer.X - desp_flecha +20, pCodoDer.Y - rise_flecha, size_flecha, size_flecha);
                         drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectCodoDer); // Apunta adentro
                     }
                     else if (correctitud_der_x == 0) // junto
@@ -966,13 +984,13 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                     }
                     else if (correctitud_izq_x == 0) // junto
                     {
-                        Rect rectCodoIzq = new Rect(pCodoIzq.X - desp_flecha - 10, pCodoIzq.Y - rise_flecha, size_flecha, size_flecha);
+                        Rect rectCodoIzq = new Rect(pCodoIzq.X - desp_flecha + 20, pCodoIzq.Y - rise_flecha, size_flecha, size_flecha);
                         drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectCodoIzq); // Apunta afuera
                     }
                 }
             }
 
-            // 2. FLECHAS PARA LOS PIES (SENTADILLA)
+            // flechas sentadilla
             else if (ejercicio_actual == Ejercicio.sentadilla)
             {
                 if (correct_pies_sent == 0) //pies juntos -> Flechas hacia fuer
@@ -980,13 +998,13 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                     if (tobillo_der.TrackingState == JointTrackingState.Tracked)
                     {
                         Point pTobilloDer = this.SkeletonPointToScreen(tobillo_der.Position);
-                        Rect rectTobilloDer = new Rect(pTobilloDer.X + desp_flecha - 20, pTobilloDer.Y - rise_flecha, size_flecha, size_flecha);
+                        Rect rectTobilloDer = new Rect(pTobilloDer.X , pTobilloDer.Y - rise_flecha, size_flecha, size_flecha);
                         drawingContext.DrawImage(this.avatarCorrectCodoDer, rectTobilloDer);
                     }
                     if (tobillo_izq.TrackingState == JointTrackingState.Tracked)
                     {
                         Point pTobilloIzq = this.SkeletonPointToScreen(tobillo_izq.Position);
-                        Rect rectTobilloIzq = new Rect(pTobilloIzq.X - desp_flecha - 20, pTobilloIzq.Y - rise_flecha, size_flecha, size_flecha);
+                        Rect rectTobilloIzq = new Rect(pTobilloIzq.X - desp_flecha, pTobilloIzq.Y - rise_flecha, size_flecha, size_flecha);
                         drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectTobilloIzq);
                     }
                 }
@@ -1318,14 +1336,17 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                             Peso_actual = pesoDetectado;
                             estado = Estado.Espera_preparado; // Pasamos a esperar la palabra mágica
 
-                            // Dejamos la pantalla morada a propósito, el usuario ya sabe que debe decir "Preparado"
-                            Dispatcher.Invoke(() => { GridSeleccionPeso.Visibility = Visibility.Collapsed; });
+                            
+                            Dispatcher.Invoke(() => { GridSeleccionPeso.Visibility = Visibility.Collapsed; 
+                            GridPreparado.Visibility = Visibility.Visible;
+                            });
                         }
                         break;
 
                     case Estado.Espera_preparado:        // 2. Esperamos a que diga "Preparado"
                         if (palabraDetectada == "preparado")
                         {
+                            GridPreparado.Visibility = Visibility.Collapsed;
                             repeticiones = 0; // Empezamos a contar desde cero
 
                             if (ejercicio_actual == Ejercicio.biceps)
