@@ -379,6 +379,33 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             return null;
         }
 
+        void MyKinect_ColorFrameReady(object sender, ColorImageFrameReadyEventArgs e)
+        {
+            using (ColorImageFrame colorFrame = e.OpenColorImageFrame())
+            {
+                if (colorFrame == null) return;
+                byte[] colorData = new byte[colorFrame.PixelDataLength];
+                colorFrame.CopyPixelDataTo(colorData);
+                /*               kinectVideo.Source = BitmapSource.Create(
+                                   colorFrame.Width, colorFrame.Height,
+                                   96, 96,
+                                   PixelFormats.Bgr32,
+                                   null,
+                                   colorData,
+                                   colorFrame.Width * colorFrame.BytesPerPixel);*/
+
+               VideoRGB.Source = BitmapSource.Create(
+               colorFrame.Width, colorFrame.Height,
+               96, 96,
+               PixelFormats.Bgr32,
+               null,
+               colorData,
+               colorFrame.Width * colorFrame.BytesPerPixel);
+            }
+
+
+        }
+
         private int ConvertirPalabraAPeso(string palabra)
         {
             var mapaNumeros = new Dictionary<string, int>()
@@ -478,6 +505,10 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         {
             Peso_actual = 0;
             ejercicio_actual = Ejercicio.none;
+
+            sensor.ColorStream.Enable();
+            sensor.ColorFrameReady += new EventHandler<ColorImageFrameReadyEventArgs>(MyKinect_ColorFrameReady);
+
 
             //para cronómetro:
             tiemposGuardados = new List<TimeSpan>();

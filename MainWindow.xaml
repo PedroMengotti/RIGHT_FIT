@@ -251,6 +251,9 @@
                 <Image x:Name="Image" Height="1080" Width="1920"/>
             </Viewbox>
         </Grid>
+        <Image x:Name="VideoRGB" Width="320" Height="240" 
+       HorizontalAlignment="Left" VerticalAlignment="Bottom" 
+       Margin="20"/>
 
     </Grid>
 </Window>
