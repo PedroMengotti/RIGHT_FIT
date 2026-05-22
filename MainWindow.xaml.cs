@@ -505,10 +505,9 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         {
             Peso_actual = 0;
             ejercicio_actual = Ejercicio.none;
-
-            sensor.ColorStream.Enable();
-            sensor.ColorFrameReady += new EventHandler<ColorImageFrameReadyEventArgs>(MyKinect_ColorFrameReady);
-
+         
+            
+           
 
             //para cronómetro:
             tiemposGuardados = new List<TimeSpan>();
@@ -554,6 +553,9 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             if (null != this.sensor)
             {
                 this.sensor.SkeletonStream.Enable();
+                sensor.ColorStream.Enable();
+                sensor.ColorFrameReady += new EventHandler<ColorImageFrameReadyEventArgs>(MyKinect_ColorFrameReady);
+
 
                 // Add an event handler to be called whenever there is new color frame data
                 this.sensor.SkeletonFrameReady += this.SensorSkeletonFrameReady;
