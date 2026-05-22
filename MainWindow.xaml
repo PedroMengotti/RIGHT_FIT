@@ -46,14 +46,14 @@
                 <TextBlock Text="Entrena Inteligente." FontSize="40" Foreground="#cccccc" TextAlignment="Center" Margin="0,10,0,0"/>
             </StackPanel>
         </Grid>
-        <Grid x:Name="GridConfirmar_Usuario" Margin="10 0 10 0" >
-            <TextBlock Text="Confirmar Usuario? (Sí/No)" FontSize="40" Foreground="#cccccc" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0, 0, 0, 250"/>
+        <Grid x:Name="GridConfirmar_Usuario" Margin="10 0 10 0" Visibility="Collapsed" av:IsHidden="True">
+            <TextBlock Text="Confirmar Usuario? (Sí/No)" FontSize="40" Foreground="#cccccc" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0, 0, 0, 150"/>
         </Grid>
-        <TextBlock x:Name="Usuario_confirm1" Text="-" FontSize="500" Foreground="#cccccc" TextAlignment="Center"  VerticalAlignment="Center" HorizontalAlignment="Center" Margin="-1080, 0, 0, -150" />
-        <TextBlock x:Name="Usuario_confirm2" Text="-" FontSize="500" Foreground="#cccccc" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0, 0, 0, -150"/>
-        <TextBlock x:Name="Usuario_confirm3" Text="-" FontSize="500" Foreground="#cccccc" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="1100, 0, 0, -150" />
+        <TextBlock x:Name="Usuario_confirm1" Text="-" FontSize="500" Foreground="#cccccc" TextAlignment="Center"  VerticalAlignment="Center" HorizontalAlignment="Center" Margin="-1080, 0, 0, -150" Visibility="Collapsed" av:IsHidden="True"/>
+        <TextBlock x:Name="Usuario_confirm2" Text="-" FontSize="500" Foreground="#cccccc" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0, 0, 0, -150" Visibility="Collapsed" av:IsHidden="True"/>
+        <TextBlock x:Name="Usuario_confirm3" Text="-" FontSize="500" Foreground="#cccccc" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="1100, 0, 0, -150" Visibility="Collapsed" av:IsHidden="True"/>
 
-        <Grid x:Name="GridSeleccion_Usuario" >
+        <Grid x:Name="GridSeleccion_Usuario" Visibility="Collapsed" av:IsHidden="True">
             <Image Source="Images\Logo.png" Height="45" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,15,15,0">
                 <Image.Effect>
                     <DropShadowEffect BlurRadius="15" Color="White" Opacity="0.5"/>
@@ -82,24 +82,24 @@
             </TextBlock>
         </Grid>
 
-        <Grid x:Name="GridMenuAccion" Visibility="Collapsed">
-            <TextBlock Text="Right-Fit" FontSize="130" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="0,114,0,313" HorizontalAlignment="Center" Width="464">
+        <Grid x:Name="GridMenuAccion" Visibility="Collapsed" av:IsHidden="True">
+            <TextBlock Text="Right-Fit" FontSize="130" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,700">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect>
             </TextBlock>
-            <TextBlock Text="Diga:" FontSize="50" Foreground="#cccccc" TextAlignment="Center" Margin="0,421,0,74"/>
-            <TextBlock FontSize="90" Foreground="#cccccc" TextAlignment="Center" Margin="-4,604,4,-109"><Run Text="Ver Progreso   "/><Run Language="es-es" Text="            "/><Run Text="      Entrenar"/></TextBlock>
+            <TextBlock Text="Diga:" FontSize="50" Foreground="#cccccc" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 0, 0, 100"/>
+            <TextBlock FontSize="90" Foreground="#cccccc" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 0, 0, -300"><Run Text="Ver Progreso   "/><Run Language="es-es" Text="            "/><Run Text="      Entrenar"/></TextBlock>
         </Grid>
 
-        <Grid x:Name="GridVerProgreso" Visibility="Collapsed" >
-            <TextBlock Text="Right-Fit" FontSize="100" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="24,14,600,413">
+        <Grid x:Name="GridVerProgreso"  Visibility="Collapsed">
+            <TextBlock Text="Right-Fit" FontSize="100" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" VerticalAlignment="Top" HorizontalAlignment="Left">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect>
             </TextBlock>
-            <TextBlock FontSize="40" Foreground="#cccccc" TextAlignment="Center" Margin="300,138,268,357" Text="PROGRESO:"/>
-            <lvc:CartesianChart x:Name="GraficoProgreso" Margin="20,208,20,2">
+            <TextBlock FontSize="40" Foreground="#cccccc" TextAlignment="Center" Margin="0,150,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" Text="PROGRESO:"/>
+            <lvc:CartesianChart x:Name="GraficoProgreso" HorizontalAlignment="Center" VerticalAlignment="Center" Height="850" Width="1850" Margin="0 , 0, 0, -220">
                 <lvc:CartesianChart.AxisY>
                     <lvc:Axis Title="Peso (Kg)" LabelFormatter="{Binding FormatoPeso}"/>
                 </lvc:CartesianChart.AxisY>
