@@ -46,12 +46,12 @@
                 <TextBlock Text="Entrena Inteligente." FontSize="40" Foreground="#cccccc" TextAlignment="Center" Margin="0,10,0,0"/>
             </StackPanel>
         </Grid>
-        <Grid x:Name="GridConfirmar_Usuario" Margin="10 0 10 0" Visibility="Collapsed">
-            <TextBlock Text="Confirmar Usuario? (Sí/No)" FontSize="40" Foreground="#cccccc" TextAlignment="Center" Margin="-10,798,10,-304"/>
+        <Grid x:Name="GridConfirmar_Usuario" Margin="10 0 10 0" >
+            <TextBlock Text="Confirmar Usuario? (Sí/No)" FontSize="40" Foreground="#cccccc" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0, 0, 0, 250"/>
         </Grid>
-        <TextBlock x:Name="Usuario_confirm1" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="39,588,1280,-95" Visibility="Collapsed"/>
-        <TextBlock x:Name="Usuario_confirm2" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="558,588,558,-95" Visibility="Collapsed"/>
-        <TextBlock x:Name="Usuario_confirm3" Text="-" FontSize="100" Foreground="#cccccc" TextAlignment="Center" Margin="1182,588,-36,-95" Visibility="Collapsed"/>
+        <TextBlock x:Name="Usuario_confirm1" Text="-" FontSize="500" Foreground="#cccccc" TextAlignment="Center"  VerticalAlignment="Center" HorizontalAlignment="Center" Margin="-1080, 0, 0, -150" />
+        <TextBlock x:Name="Usuario_confirm2" Text="-" FontSize="500" Foreground="#cccccc" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0, 0, 0, -150"/>
+        <TextBlock x:Name="Usuario_confirm3" Text="-" FontSize="500" Foreground="#cccccc" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="1100, 0, 0, -150" />
 
         <Grid x:Name="GridSeleccion_Usuario" >
             <Image Source="Images\Logo.png" Height="45" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,15,15,0">
