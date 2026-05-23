@@ -987,7 +987,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
             //Correctitud: 1-> correcto; 0-> junto ; 2-> separado ; -1 -> balanceo
 
-            // flechas braz der
+            //biceps
             if (ejercicio_actual == Ejercicio.biceps)
             {
                 // flechas brazo der
@@ -996,12 +996,12 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                     Point pCodoDer = this.SkeletonPointToScreen(codo_der.Position);
                     if (correctitud_der_x == 2) // separado
                     {
-                        Rect rectCodoDer = new Rect(pCodoDer.X - desp_flecha +20, pCodoDer.Y - rise_flecha, size_flecha, size_flecha);
+                        Rect rectCodoDer = new Rect(pCodoDer.X - desp_flecha -40, pCodoDer.Y - rise_flecha, size_flecha, size_flecha);
                         drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectCodoDer); // Apunta adentro
                     }
                     else if (correctitud_der_x == 0) // junto
                     {
-                        Rect rectCodoDer = new Rect(pCodoDer.X + desp_flecha + 40, pCodoDer.Y - rise_flecha, size_flecha, size_flecha);
+                        Rect rectCodoDer = new Rect(pCodoDer.X + desp_flecha -40, pCodoDer.Y - rise_flecha, size_flecha, size_flecha);
                         drawingContext.DrawImage(this.avatarCorrectCodoDer, rectCodoDer); // Apunta afuera
                     }
                 }
@@ -1012,12 +1012,12 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                     Point pCodoIzq = this.SkeletonPointToScreen(codo_izq.Position);
                     if (correctitud_izq_x == 2) // separado
                     {
-                        Rect rectCodoIzq = new Rect(pCodoIzq.X + desp_flecha + 40, pCodoIzq.Y - rise_flecha, size_flecha, size_flecha);
+                        Rect rectCodoIzq = new Rect(pCodoIzq.X + desp_flecha - 40, pCodoIzq.Y - rise_flecha, size_flecha, size_flecha);
                         drawingContext.DrawImage(this.avatarCorrectCodoDer, rectCodoIzq); // Apunta adentro
                     }
                     else if (correctitud_izq_x == 0) // junto
                     {
-                        Rect rectCodoIzq = new Rect(pCodoIzq.X - desp_flecha + 20, pCodoIzq.Y - rise_flecha, size_flecha, size_flecha);
+                        Rect rectCodoIzq = new Rect(pCodoIzq.X - desp_flecha - 40, pCodoIzq.Y - rise_flecha, size_flecha, size_flecha);
                         drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectCodoIzq); // Apunta afuera
                     }
                 }
