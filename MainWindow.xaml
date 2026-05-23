@@ -141,14 +141,14 @@
             </TextBlock>
             <TextBlock FontSize="90" Foreground="#cccccc" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"><Run Language="es-es" Text="Entrenamiento en curso!"/><LineBreak/><Run Language="es-es" Text="Diga con cuanto peso."/></TextBlock>
         </Grid>
-        <Grid x:Name="GridBicepsPose1" Visibility="Collapsed" >
+        <Grid x:Name="GridBicepsPose1" Visibility="Collapsed">
             <TextBlock FontSize="100" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,4,359,423" Grid.RowSpan="2">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Language="es-es" Text="Curl de Biceps" />
             </TextBlock>
-            <Image x:Name="Biceps_start_pose" VerticalAlignment="Top" HorizontalAlignment="Center" Source="/Images/Biceps_pose_1.png" Opacity="0.3" Stretch="Uniform" Grid.RowSpan="2" Height="1064"/>
-            <Image x:Name="Bicep_start_pose2" VerticalAlignment="Bottom" HorizontalAlignment="Right" Height="400" Margin="0, 0, 100, 50" Source="/Images/Biceps_pose2.png" Opacity="0.3" Stretch="Uniform" Grid.Row="1"/>
+            <Image x:Name="Biceps_start_pose" Source="/Images/Biceps_pose_1.png" Opacity="0.3" Stretch="Uniform" Grid.RowSpan="2" Height="1064" VerticalAlignment="Top" HorizontalAlignment="Center"/>
+            <Image x:Name="Bicep_start_pose2"  Margin="0, 0, 100, 50" Source="/Images/Biceps_pose2.png" Opacity="0.3" Stretch="Uniform" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Right" Height="400"/>
             <TextBlock x:Name ="txtPeso" FontSize="50" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" VerticalAlignment="Bottom" HorizontalAlignment="Right"  Margin="0,0,60,500">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
@@ -170,33 +170,33 @@
             <Image x:Name="Biceps_final_pose2"  VerticalAlignment="Bottom" HorizontalAlignment="Right" Height="400" Margin="0, 0, 100, 50" Source="/Images/Biceps_pose_1.png" Opacity="0.3" Stretch="Uniform"  Grid.Row="1" Visibility="Hidden"/>
         </Grid>
 
-        <Grid x:Name="GridSentadillaPose1" Visibility="Collapsed">
-            <TextBlock FontSize="100" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,4,359,423">
+        <Grid x:Name="GridSentadillaPose1"  Visibility="Collapsed" >
+            <TextBlock FontSize="100" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" VerticalAlignment="Top" HorizontalAlignment="Left">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Language="es-es" Text="Sentadilla"/>
             </TextBlock>
-            <Image x:Name="Sentadilla_start_pose2" Margin="641,0,708,28" Source="/Images/Sentadilla_pose_1.png" Opacity="0.3" Stretch="Fill"/>
-            <Image x:Name="Sentadilla_start_pose" Margin="1596,643,86,70" Source="/Images/Sentadilla_pose_2.png" Opacity="0.3" Stretch="Fill"/>
+            <Image x:Name="Sentadilla_start_pose2" Source="/Images/Sentadilla_pose_1.png" Opacity="0.3" Stretch="Uniform" Grid.RowSpan="2" Height="1064" VerticalAlignment="Top" HorizontalAlignment="Center"/>
+            <Image x:Name="Sentadilla_start_pose"  Source="/Images/Sentadilla_pose_2.png" Opacity="0.3" Stretch="Uniform" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Right" Height="400" Margin="0, 0, 100, 50"/>
             <TextBlock x:Name ="txtPeso1" FontSize="50" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="1534,535,10,436">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Language="es-es" Text="Siguiente pose:"/>
             </TextBlock>
-            <TextBlock x:Name="txtRepeticiones1" FontSize="70" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="15,480,1599,31">
+            <TextBlock x:Name="txtRepeticiones1" FontSize="70" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="40,250,0,0">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Language="es-es" Text="Rep:"/>
             </TextBlock>
-            <TextBlock FontSize="70" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="15,332,1599,179">
+            <TextBlock FontSize="70" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="20, 0, 0, 40" Grid.RowSpan="2">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Language="es-es" Text="Peso:"/>
             </TextBlock>
-            <TextBlock x:Name="txtRepeticionesB_Copiar1" Text="0" FontSize="85" Foreground="White" Margin="218,475,1388,449"/>
-            <TextBlock x:Name="txtPesoB2" Text="0" FontSize="85" Foreground="White" Margin="218,327,1388,597"/>
-            <Image x:Name="Sentadilla_final_pose2" Margin="641,0,708,28" Source="/Images/Sentadilla_pose_2.png" Opacity="0.3" Stretch="Fill" Visibility="Collapsed"/>
-            <Image x:Name="Sentadilla_final_pose" Margin="1596,643,86,70" Source="/Images/Sentadilla_pose_1.png" Opacity="0.3" Stretch="Fill" Visibility="Collapsed"/>
+            <TextBlock x:Name="txtRepeticionesB_Copiar1" Text="0" FontSize="85" Foreground="White" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="200,250,0,0"/>
+            <TextBlock x:Name="txtPesoB2" Text="0" FontSize="85" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="200, 0, 0, 40" Grid.RowSpan="2" />
+            <Image x:Name="Sentadilla_final_pose2" Source="/Images/Sentadilla_pose_2.png" Opacity="0.3" Stretch="Uniform"  Grid.RowSpan="2" Height="1064" VerticalAlignment="Top" HorizontalAlignment="Center" Visibility="Collapsed"/>
+            <Image x:Name="Sentadilla_final_pose" Source="/Images/Sentadilla_pose_1.png" Opacity="0.3" Stretch="Uniform" VerticalAlignment="Bottom" HorizontalAlignment="Right" Height="400" Margin="0, 0, 100, 50" Visibility="Collapsed"/>
             <TextBlock x:Name="txtCorrRod" FontSize="70" FontWeight="ExtraBold" Foreground="Red" FontFamily="Arial Black" Margin="1102,113,-284,301" Visibility="Collapsed">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
