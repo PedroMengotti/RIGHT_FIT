@@ -99,7 +99,7 @@
                 </TextBlock.Effect>
             </TextBlock>
             <TextBlock FontSize="40" Foreground="#cccccc" TextAlignment="Center" Margin="0,150,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" Text="PROGRESO:"/>
-            <lvc:CartesianChart x:Name="GraficoProgreso" HorizontalAlignment="Center" VerticalAlignment="Center" Height="850" Width="1850" Margin="0 , 0, 0, -220">
+            <lvc:CartesianChart x:Name="GraficoProgreso" HorizontalAlignment="Center" VerticalAlignment="Center" Height="700" Width="1750" Margin="0 , 0, 0, -220">
                 <lvc:CartesianChart.AxisY>
                     <lvc:Axis Title="Peso (Kg)" LabelFormatter="{Binding FormatoPeso}"/>
                 </lvc:CartesianChart.AxisY>
@@ -141,33 +141,33 @@
             </TextBlock>
             <TextBlock FontSize="90" Foreground="#cccccc" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"><Run Language="es-es" Text="Entrenamiento en curso!"/><LineBreak/><Run Language="es-es" Text="Diga con cuanto peso."/></TextBlock>
         </Grid>
-        <Grid x:Name="GridBicepsPose1" Visibility="Collapsed">
-            <TextBlock FontSize="100" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,4,359,423">
+        <Grid x:Name="GridBicepsPose1" Visibility="Collapsed" >
+            <TextBlock FontSize="100" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,4,359,423" Grid.RowSpan="2">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Language="es-es" Text="Curl de Biceps" />
             </TextBlock>
-            <Image x:Name="Biceps_start_pose" Margin="641,58,641,55" Source="/Images/Biceps_pose_1.png" Opacity="0.3" Stretch="Uniform"/>
-            <Image x:Name="Bicep_start_pose2" Margin="1596,643,86,70" Source="/Images/Biceps_pose2.png" Opacity="0.3" Stretch="Uniform"/>
-            <TextBlock x:Name ="txtPeso" FontSize="50" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="1534,535,10,436">
+            <Image x:Name="Biceps_start_pose" VerticalAlignment="Top" HorizontalAlignment="Center" Source="/Images/Biceps_pose_1.png" Opacity="0.3" Stretch="Uniform" Grid.RowSpan="2" Height="1064"/>
+            <Image x:Name="Bicep_start_pose2" VerticalAlignment="Bottom" HorizontalAlignment="Right" Height="400" Margin="0, 0, 100, 50" Source="/Images/Biceps_pose2.png" Opacity="0.3" Stretch="Uniform" Grid.Row="1"/>
+            <TextBlock x:Name ="txtPeso" FontSize="50" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" VerticalAlignment="Bottom" HorizontalAlignment="Right"  Margin="0,0,60,500">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Language="es-es" Text="Siguiente pose:"/>
             </TextBlock>
-            <TextBlock x:Name="txtRepeticiones" FontSize="70" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="15,318,1599,524">
+            <TextBlock x:Name="txtRepeticiones" FontSize="70" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="40,250,0,0">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Language="es-es" Text="Rep:"/>
             </TextBlock>
-            <TextBlock FontSize="70" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="15,456,1599,55">
+            <TextBlock FontSize="70" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light"  VerticalAlignment="Center" HorizontalAlignment="Left" Margin="20, 0, 0, 40" Grid.RowSpan="2">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Language="es-es" Text="Peso:"/>
             </TextBlock>
-            <TextBlock x:Name="txtRepeticionesB_Copiar" Text="0" FontSize="85" Foreground="White" Margin="218,327,1388,597"/>
-            <TextBlock x:Name="txtPesoB" Text="0" FontSize="85" Foreground="White" Margin="218,456,1356,423"/>
-            <Image x:Name="Biceps_final_pose" Margin="641,58,641,55" Source="/Images/Biceps_pose2.png" Opacity="0.3" Stretch="Uniform" Visibility="Collapsed"/>
-            <Image x:Name="Biceps_final_pose2"  Margin="1596,643,86,70" Source="/Images/Biceps_pose_1.png" Opacity="0.3" Stretch="Uniform" Visibility="Collapsed"/>
+            <TextBlock x:Name="txtRepeticionesB_Copiar" Text="0" FontSize="85" Foreground="White"  VerticalAlignment="Top" HorizontalAlignment="Left" Margin="200,250,0,0"/>
+            <TextBlock x:Name="txtPesoB" Text="0" FontSize="85" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="200, 0, 0, 40" Grid.RowSpan="2"/>
+            <Image x:Name="Biceps_final_pose" VerticalAlignment="Top" HorizontalAlignment="Center" Source="/Images/Biceps_pose2.png" Opacity="0.3" Stretch="Uniform" Height="1064" Visibility="Collapsed"/>
+            <Image x:Name="Biceps_final_pose2"  VerticalAlignment="Bottom" HorizontalAlignment="Right" Height="400" Margin="0, 0, 100, 50" Source="/Images/Biceps_pose_1.png" Opacity="0.3" Stretch="Uniform"  Grid.Row="1" Visibility="Hidden"/>
         </Grid>
 
         <Grid x:Name="GridSentadillaPose1" Visibility="Collapsed">
