@@ -204,29 +204,29 @@
             </TextBlock>
         </Grid>
 
-        <Grid x:Name="GridFinSerie"  Visibility="Collapsed" >
-            <TextBlock FontSize="90" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,4,359,423">
+        <Grid x:Name="GridFinSerie" Visibility="Collapsed" >
+            <TextBlock FontSize="90" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" VerticalAlignment="Top" HorizontalAlignment="Left">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Language="es-es" Text="Descanso"/>
             </TextBlock>
-            <TextBlock FontSize="40" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="6,234,684,277">
+            <TextBlock FontSize="40" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0, 300, 0, 0">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Text="Peso"/><Run Language="es-es" Text=" Actual: "/>
             </TextBlock>
-            <TextBlock x:Name="txtPesoB1" Text="0" FontSize="40" Foreground="White" Margin="226,236,466,278"/>
-            <Image Margin="1329,52,125,52" Source="/Images/Right_Fit_Rest.png" Stretch="Fill"/>
-            <TextBlock FontSize="40" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="8,138,550,373">
+            <TextBlock x:Name="txtPesoB1" Text="0" FontSize="40" Foreground="White"  VerticalAlignment="Top" HorizontalAlignment="Left" Margin="220, 300, 0, 0"/>
+            <Image  Source="/Images/Right_Fit_Rest.png" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0, 0, 100, 0"/>
+            <TextBlock FontSize="40" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light"  VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0, 200, 0, 0">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
                 </TextBlock.Effect><Run Language="es-es" Text="Ejercicio Actual: "/>
             </TextBlock>
-            <TextBlock x:Name="txt_ej_actual" FontSize="50" Foreground="White" Margin="277,141,380,373"/>
-            <TextBlock FontSize="50" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" Margin="429,304,-70,103">
+            <TextBlock x:Name="txt_ej_actual" FontSize="50" Foreground="White"  VerticalAlignment="Top" HorizontalAlignment="Left" Margin="282,188,0,0" Width="364" Height="94"/>
+            <TextBlock FontSize="50" FontWeight="ExtraBold" Foreground="White" FontFamily="Segoe UI Light" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0, 0, 300, 0">
                 <TextBlock.Effect>
                     <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.8" ShadowDepth="5"/>
-                </TextBlock.Effect><Run Text="&quot;Preparado&quot; para hacer otra serie"/><Run Text=","/><LineBreak/><Run/><LineBreak/><Run Text="&quot;Peso&quot; para cambiar de pes"/><Run Text="o"/><Run Text=","/><LineBreak/><Run/><LineBreak/><Run Text="&quot;Ejercicio&quot; para cambiar de ejercicio,"/><LineBreak/><Run/><LineBreak/><Run Text="&quot;Fin"/><Run Text="&quot;"/><Run Text=" para acabar entrenamiento"/><Run Text="."/></TextBlock>
+                </TextBlock.Effect><Run Text="&quot;Preparado&quot; para hacer otra serie"/><Run Text=","/><LineBreak/><Run Text="&quot;Peso&quot; para cambiar de pes"/><Run Text="o"/><Run Text=","/><LineBreak/><Run Text="&quot;Ejercicio&quot; para cambiar de ejercicio,"/><LineBreak/><Run Text="&quot;Fin"/><Run Text="&quot;"/><Run Text=" para acabar entrenamiento"/><Run Text="."/></TextBlock>
         </Grid>
 
         <Grid x:Name="GridCronometro"  Margin="20,20,0,0" Visibility="Collapsed" >
