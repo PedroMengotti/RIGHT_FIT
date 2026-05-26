@@ -252,9 +252,10 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
         {
             string rutaArchivo = $"usuario{usuario}.txt";
 
-            // Creamos dos listas separadas, una para cada ejercicio
+            // Creamos listas por ejers
             ChartValues<double> pesosBiceps = new ChartValues<double>();
             ChartValues<double> pesosSentadilla = new ChartValues<double>();
+
             List<string> fechas = new List<string>();
 
             if (File.Exists(rutaArchivo))
@@ -271,11 +272,11 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
                         if (double.TryParse(pesoString, out double pesoLimpio))
                         {
-                            // Guardamos la fecha
+                            // Guardamos fecha
                             string fechaCorta = datos[0].Substring(0, 10);
                             if (!fechas.Contains(fechaCorta))
                             {
-                                fechas.Add(fechaCorta); // Así evitamos que la misma fecha salga 20 veces abajo
+                                fechas.Add(fechaCorta); // evitar repeptitividad fechas
                             }
 
                             // Separamos los datos según el ejercicio que ponga en el archivo
@@ -677,7 +678,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             return Math.Abs(profCodo - profHombro) <= 0.15f;
         }
 
-        private int verificar_correctitud_biceps(float distCodo, float distHombro, bool esDerecho)    // 1-> correcto; 0-> junto ; 2-> separado ; -1 -> balanceo
+        private int verificar_correctitud_biceps(float distCodo, float distHombro, bool esDerecho)    // 1-> correcto; 0-> junto ; 2-> separado ;
         {
             int correctitud = 1;
 
@@ -686,14 +687,14 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             if (esDerecho)
             {
                 //der:
-                if (diferencia > 0.15f) correctitud = 2; // Separado
-                if (diferencia < -0.10f) correctitud = 0; // Junto (dejamos un poco de margen para rozar el cuerpo)
+                if (diferencia > 0.12f) correctitud = 2; // Separado
+                if (diferencia < -0.07f) correctitud = 0; // Junto 
             }
             else
             {
                 //izq
-                if (diferencia < -0.15f) correctitud= 2; // Separado
-                if (diferencia > 0.10f) correctitud = 0; // Junto
+                if (diferencia < -0.12f) correctitud= 2; // Separado
+                if (diferencia > 0.07f) correctitud = 0; // Junto
             }
 
             return correctitud; // Correcto
@@ -731,7 +732,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                         if (skel.TrackingState == SkeletonTrackingState.Tracked)
                         {
                             this.DrawBonesAndJoints(skel, dc);
-                            // extraemos las articulaciones para bíceps
+                            // articulaciones 
                             Joint manoDer = skel.Joints[JointType.HandRight];
                             Joint hombroDer = skel.Joints[JointType.ShoulderRight];
                             Joint codoDer = skel.Joints[JointType.ElbowRight];
@@ -747,11 +748,10 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
 
 
 
-                            // Solo calculamos si la cámara está viendo el brazo claramente
                             if (manoDer.TrackingState == JointTrackingState.Tracked &&
                                 codoDer.TrackingState == JointTrackingState.Tracked)
                             {
-                                // Posiciones en el eje Y (Altura en metros)
+                                
                                 float alturaCaderaIzq = caderaIzq.Position.Y;
                                 float alturaCaderaDer = caderaDer.Position.Y;
 
@@ -997,7 +997,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                     if (correctitud_der_x == 2) // separado
                     {
                         Rect rectCodoDer = new Rect(pCodoDer.X - desp_flecha -40, pCodoDer.Y - rise_flecha, size_flecha, size_flecha);
-                        drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectCodoDer); // Apunta adentro
+                        drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectCodoDer); //  Apunta adentro
                     }
                     else if (correctitud_der_x == 0) // junto
                     {
@@ -1013,12 +1013,12 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                     if (correctitud_izq_x == 2) // separado
                     {
                         Rect rectCodoIzq = new Rect(pCodoIzq.X + desp_flecha - 40, pCodoIzq.Y - rise_flecha, size_flecha, size_flecha);
-                        drawingContext.DrawImage(this.avatarCorrectCodoDer, rectCodoIzq); // Apunta adentro
+                        drawingContext.DrawImage(this.avatarCorrectCodoDer, rectCodoIzq); // apunta adentro
                     }
                     else if (correctitud_izq_x == 0) // junto
                     {
                         Rect rectCodoIzq = new Rect(pCodoIzq.X - desp_flecha - 40, pCodoIzq.Y - rise_flecha, size_flecha, size_flecha);
-                        drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectCodoIzq); // Apunta afuera
+                        drawingContext.DrawImage(this.avatarCorrectCodoIzq, rectCodoIzq);   // Apunta afuera
                     }
                 }
             }
@@ -1062,7 +1062,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             {
                 Point pCabeza = this.SkeletonPointToScreen(cabeza.Position);
 
-                // Rect(X, Y, Ancho, Alto), desplazamiento imagen
+                
                 Rect rectCabeza = new Rect(pCabeza.X - rise_cabeza, pCabeza.Y - rise_cabeza, size_cabeza, size_cabeza);
                 drawingContext.DrawImage(this.avatarCabeza, rectCabeza);
             }
@@ -1164,7 +1164,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
             Joint joint1 = skeleton.Joints[jointType1];
 
             // If we can't find either of these joints, exit
-            if (joint0.TrackingState == JointTrackingState.NotTracked ||
+            if (joint0.TrackingState == JointTrackingState.NotTracked || 
                 joint1.TrackingState == JointTrackingState.NotTracked)
             {
                 return;
@@ -1284,7 +1284,7 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                             case "si":
                                 estado = Estado.Menu;
                                 Dispatcher.Invoke(() => {
-                                    // Limpiamos la confirmación
+                                    // Limpiamos la confirma
                                     Usuario_confirm3.Visibility = Visibility.Collapsed;
                                     Usuario_confirm2.Visibility = Visibility.Collapsed;
                                     Usuario_confirm1.Visibility = Visibility.Collapsed;
@@ -1299,13 +1299,13 @@ namespace Microsoft.Samples.Kinect.SpeechBasics
                             case "no":
                                 estado = Estado.Seleccion_Usuario; // Volvemos al estado anterior
                                 Dispatcher.Invoke(() => {
-                                    // Limpiamos la confirmación
+                                    // Limpiamos confirm
                                     Usuario_confirm3.Visibility = Visibility.Collapsed;
                                     Usuario_confirm2.Visibility = Visibility.Collapsed;
                                     Usuario_confirm1.Visibility = Visibility.Collapsed;
                                     GridConfirmar_Usuario.Visibility = Visibility.Collapsed;
 
-                                    // ¡IMPORTANTE! Volvemos a mostrar la pantalla principal
+                                    
                                     GridSeleccion_Usuario.Visibility = Visibility.Visible;
                                 });
                                 break;
